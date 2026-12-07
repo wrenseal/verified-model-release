@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Wrenseal</title>
+  <rect width="512" height="512" fill="#0F1E2E"/>
+  <g transform="translate(-50 5)" fill="none" stroke="#EDE6DA" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <!-- the check: short tail stroke, long stroke up to the head -->
+    <path d="M176 238 L224 318 L330 168"/>
+    <!-- head, bill and round breast back to the vertex -->
+    <path d="M330 168 C342 138 388 134 402 164 L438 176 L402 186 C426 276 336 336 224 318"/>
+    <!-- legs -->
+    <path d="M280 330 L272 364 M320 324 L328 358"/>
+  </g>
+  <circle cx="326" cy="177" r="7.5" fill="#EDE6DA"/>
+</svg>

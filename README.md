@@ -1,3 +1,5 @@
+<img src="assets/wrenseal.svg" alt="Wrenseal logo: a line drawing of a wren whose tail and back form a check mark" width="96" align="right">
+
 # Wrenseal: verified model release
 
 An open specification for a C2PA assertion in which an independent verifier states, with a signature, that the people shown in an image or video were checked: they were adults at the time of recording, and they consented to a stated use. It does this without saying who they are. Two assets with the same person cannot be linked through the assertion.
@@ -12,6 +14,7 @@ An open specification for a C2PA assertion in which an independent verifier stat
 | [`conformance/`](conformance/) | A conformance test set: 171 validator vectors, 18 real C2PA files and 39 cases for the verifier's checks before signing, with a traceability matrix from every normative statement to its test |
 | [`prototype/`](prototype/) | A PHP prototype that issues, embeds and validates the credential, with its tests |
 | [`docs/`](docs/) | A security and privacy self-review (English), and three supporting notes that the traceability matrix cites: enforcement, requirements for verifiers, and unlinkability |
+| [`assets/`](assets/) | The Wrenseal logo (SVG and 512 px PNG) |
 | [`DECISIONS.md`](DECISIONS.md) | The design decisions B1 to B45 in short form |
 | [`NOTICE`](NOTICE) | Copyright and licences |
 
@@ -56,7 +59,7 @@ See [`prototype/README.md`](prototype/README.md) for what is real and what is si
 
 ## Licence
 
-- The specification and the other documentation (`spec/`, `conformance/`, `docs/`, this README, `DECISIONS.md`): [Creative Commons Attribution 4.0 International](spec/LICENSE) (CC BY 4.0).
+- The specification and the other documentation (`spec/`, `conformance/`, `docs/`, `assets/`, this README, `DECISIONS.md`): [Creative Commons Attribution 4.0 International](spec/LICENSE) (CC BY 4.0).
 - The prototype code (`prototype/`): [Apache License 2.0](prototype/LICENSE).
 
 Copyright 2026 The Wrenseal contributors.
