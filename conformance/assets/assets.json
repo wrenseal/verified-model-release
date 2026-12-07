@@ -1,0 +1,372 @@
+{
+    "now": "2026-12-01T12:00:00Z",
+    "freshness_seconds": 86400,
+    "accepted_c2pa_failures": [
+        "signingCredential.untrusted"
+    ],
+    "trust_list": {
+        "verifiers": [
+            {
+                "did": "did:web:test-verifier-a.example",
+                "status": "active",
+                "since": null,
+                "notAfter": null,
+                "maxIdentityAssurance": "high",
+                "maxSubjectBinding": "present_at_recording",
+                "keys": [
+                    {
+                        "kid": "did:web:test-verifier-a.example#key-1",
+                        "alg": "ESP256",
+                        "publicKeyJwk": {
+                            "kty": "EC",
+                            "crv": "P-256",
+                            "x": "5nyASJdgsFlRg5PafdiSd4I_Gzgo8Ua2gPtYnLAXN18",
+                            "y": "-YUWEImatO0nOoTY4fvZ79bYgML9-wWGgd4VoBfSCHc",
+                            "alg": "ESP256"
+                        },
+                        "compromisedSince": null
+                    }
+                ],
+                "statusLists": [
+                    "https://test-verifier-a.example/status/1"
+                ]
+            },
+            {
+                "did": "did:web:test-verifier-b.example",
+                "status": "active",
+                "since": null,
+                "notAfter": null,
+                "maxIdentityAssurance": "high",
+                "maxSubjectBinding": "present_at_recording",
+                "keys": [
+                    {
+                        "kid": "did:web:test-verifier-b.example#key-1",
+                        "alg": "ESP256",
+                        "publicKeyJwk": {
+                            "kty": "EC",
+                            "crv": "P-256",
+                            "x": "Uu0Ly2eKnwZwMxSFRdzOLxSD-DumIK-jNCnG0dRKD4A",
+                            "y": "aBsPiN1PfYS8Jrvxq01uiOUJkE5K5MGJ5x8eRyqXs3U",
+                            "alg": "ESP256"
+                        },
+                        "compromisedSince": null
+                    }
+                ],
+                "statusLists": [
+                    "https://test-verifier-b.example/status/1"
+                ]
+            }
+        ]
+    },
+    "status_lists": {
+        "https://test-verifier-a.example/status/1": "0oRYUKQBKANuYXBwbGljYXRpb24vdmMEWCVkaWQ6d2ViOnRlc3QtdmVyaWZpZXItYS5leGFtcGxlI2tleS0xEHNhcHBsaWNhdGlvbi92Yytjb3NloFkCIHsiQGNvbnRleHQiOlsiaHR0cHM6Ly93d3cudzMub3JnL25zL2NyZWRlbnRpYWxzL3YyIl0sImlkIjoiaHR0cHM6Ly90ZXN0LXZlcmlmaWVyLWEuZXhhbXBsZS9zdGF0dXMvMSIsInR5cGUiOlsiVmVyaWZpYWJsZUNyZWRlbnRpYWwiLCJCaXRzdHJpbmdTdGF0dXNMaXN0Q3JlZGVudGlhbCJdLCJpc3N1ZXIiOiJkaWQ6d2ViOnRlc3QtdmVyaWZpZXItYS5leGFtcGxlIiwidmFsaWRGcm9tIjoiMjAyNi0xMi0wMVQwNjowMDowMFoiLCJjcmVkZW50aWFsU3ViamVjdCI6eyJ0eXBlIjoiQml0c3RyaW5nU3RhdHVzTGlzdCIsInN0YXR1c1B1cnBvc2UiOiJyZXZvY2F0aW9uIiwiZW5jb2RlZExpc3QiOiJ1SDRzSUFBQUFBQUFBRS0zV01RNENJUlJGMGRGWVdMS0VXY29zN1NfZDJzYW9rTHo1ZWs0TjVKSVFZTnNtM1djWC1CUFh5Zm0zSlJWVDZzUHhzMXVHTk5jYkN6MGRweEdLNkdta0E0RFZmQkxidTZRREFJanpuTVBYZktVNkdla0FnS2hLQl9BNzluUUF0RkRwZ0JjcUhRRHdrNDUwQUVCUEl4MndYcVVEem1wUEJ3QUEzUjNwQUlEM1ZEcUFzM3NBX05wcWF3QkFBQUEifX1YQDZ4kevJ+/EIe2rI76jvO8GPKyp+zaa2MPMRF0Bi+YzeU7TwbBlFTJvMow2KR0pU6z3rj8aBruuUO8pQIdibuZ0=",
+        "https://test-verifier-b.example/status/1": "0oRYUKQBKANuYXBwbGljYXRpb24vdmMEWCVkaWQ6d2ViOnRlc3QtdmVyaWZpZXItYi5leGFtcGxlI2tleS0xEHNhcHBsaWNhdGlvbi92Yytjb3NloFkCPXsiQGNvbnRleHQiOlsiaHR0cHM6Ly93d3cudzMub3JnL25zL2NyZWRlbnRpYWxzL3YyIl0sImlkIjoiaHR0cHM6Ly90ZXN0LXZlcmlmaWVyLWIuZXhhbXBsZS9zdGF0dXMvMSIsInR5cGUiOlsiVmVyaWZpYWJsZUNyZWRlbnRpYWwiLCJCaXRzdHJpbmdTdGF0dXNMaXN0Q3JlZGVudGlhbCJdLCJpc3N1ZXIiOiJkaWQ6d2ViOnRlc3QtdmVyaWZpZXItYi5leGFtcGxlIiwidmFsaWRGcm9tIjoiMjAyNi0xMi0wMVQwNjowMDowMFoiLCJjcmVkZW50aWFsU3ViamVjdCI6eyJ0eXBlIjoiQml0c3RyaW5nU3RhdHVzTGlzdCIsInN0YXR1c1B1cnBvc2UiOiJyZXZvY2F0aW9uIiwiZW5jb2RlZExpc3QiOiJ1SDRzSUFBQUFBQUFBRS0zWU1RcUZNQkJGVVJVTHk3Y0VsNUtsWmVsMjJuekMxLUE4bk54VENTSnpLMGxtbXBxMjl1c2hMTzZBTUtzN0FNQXZjZ2ZnRnJrREFBQUFrTlE0NndtUDZobTc1NzFERkhmQVU3WHI2X1oyclhfVHlxNjJqOXdCUURZMWRCcV9RTUIxWkwxRjdnQmdQTE03QUhnVi16QUFTS3BFRGxQa01HQnNMUEMtU3U0QVpDZDNRRHd1c3dBaTZYcXNyZ2FjaWp1Z2o5d0JDQ1YzQUlCX0hTc2YxdVFBUUFBQSJ9fVhAu0mTbDce5CQR2gWjKd+r35kiDmtE29hejKMR7g3EO3SyZz8eWTm17eoY9KVF3La2o3Dl1mKlLn/mMlheLgJePw=="
+    },
+    "assets": [
+        {
+            "file": "jpeg-valid.jpg",
+            "title": "JPEG, one credential covering two persons",
+            "spec": [
+                "§9.1",
+                "§9.2"
+            ],
+            "expected": {
+                "valid": true,
+                "code": "org.example.vmr.credential_valid",
+                "effective": {
+                    "depictedPersons": 2,
+                    "minimumAge": 18,
+                    "consentScope": [
+                        "depiction",
+                        "public_distribution",
+                        "download"
+                    ],
+                    "identityAssurance": "substantial",
+                    "subjectBinding": "asset_compared"
+                }
+            }
+        },
+        {
+            "file": "jpeg-update-manifest.jpg",
+            "title": "The same JPEG with an update manifest on top",
+            "spec": [
+                "§9.1"
+            ],
+            "expected": {
+                "valid": true,
+                "code": "org.example.vmr.credential_valid",
+                "effective": {
+                    "depictedPersons": 2,
+                    "minimumAge": 18,
+                    "consentScope": [
+                        "depiction",
+                        "public_distribution",
+                        "download"
+                    ],
+                    "identityAssurance": "substantial",
+                    "subjectBinding": "asset_compared"
+                }
+            }
+        },
+        {
+            "file": "jpeg-update-thumbnail.jpg",
+            "title": "An update manifest with an ingredient thumbnail, added after the check: valid, with the notice thumbnail_present",
+            "spec": [
+                "§7.3",
+                "§9.1"
+            ],
+            "expected": {
+                "valid": true,
+                "code": "org.example.vmr.credential_valid",
+                "effective": {
+                    "depictedPersons": 2,
+                    "minimumAge": 18,
+                    "consentScope": [
+                        "depiction",
+                        "public_distribution",
+                        "download"
+                    ],
+                    "identityAssurance": "substantial",
+                    "subjectBinding": "asset_compared"
+                },
+                "notices": [
+                    "org.example.vmr.thumbnail_present"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-content-changed.jpg",
+            "title": "One byte of image data changed after signing",
+            "spec": [
+                "§9.1"
+            ],
+            "expected": {
+                "valid": false,
+                "code": "assertion.dataHash.mismatch"
+            }
+        },
+        {
+            "file": "jpeg-credential-of-other-asset.jpg",
+            "title": "The credential of jpeg-valid.jpg in the manifest of another image",
+            "spec": [
+                "§9.1"
+            ],
+            "expected": {
+                "valid": false,
+                "credentials": {
+                    "org.example.vmr.model_release": "org.example.vmr.binding_mismatch"
+                }
+            }
+        },
+        {
+            "file": "png-valid.png",
+            "title": "PNG, one credential, one person",
+            "spec": [
+                "§9.1",
+                "§9.2"
+            ],
+            "expected": {
+                "valid": true,
+                "code": "org.example.vmr.credential_valid",
+                "effective": {
+                    "depictedPersons": 1,
+                    "minimumAge": 21,
+                    "consentScope": [
+                        "depiction",
+                        "public_distribution",
+                        "download"
+                    ],
+                    "identityAssurance": "substantial",
+                    "subjectBinding": "asset_compared"
+                }
+            }
+        },
+        {
+            "file": "jpeg-revoked.jpg",
+            "title": "The depicted person withdrew consent",
+            "spec": [
+                "§9.1",
+                "§5.3"
+            ],
+            "expected": {
+                "valid": false,
+                "credentials": {
+                    "org.example.vmr.model_release": "org.example.vmr.revoked"
+                }
+            }
+        },
+        {
+            "file": "jpeg-consent-reference.jpg",
+            "title": "With the cawg.consent reference of section 8",
+            "spec": [
+                "§8",
+                "§9.2"
+            ],
+            "expected": {
+                "valid": true,
+                "code": "org.example.vmr.credential_valid",
+                "effective": {
+                    "depictedPersons": 1,
+                    "minimumAge": 21,
+                    "consentScope": [
+                        "depiction",
+                        "public_distribution",
+                        "download"
+                    ],
+                    "identityAssurance": "substantial",
+                    "subjectBinding": "asset_compared"
+                }
+            }
+        },
+        {
+            "file": "jpeg-two-credentials.jpg",
+            "title": "Two credentials from two verifiers, one person each",
+            "spec": [
+                "§9.2"
+            ],
+            "expected": {
+                "valid": false,
+                "code": "org.example.vmr.multiple_credentials"
+            }
+        },
+        {
+            "file": "jpeg-synthetic.jpg",
+            "title": "c2pa.created declares trainedAlgorithmicMedia",
+            "spec": [
+                "§9.2"
+            ],
+            "expected": {
+                "valid": false,
+                "code": "org.example.vmr.synthetic_conflict"
+            }
+        },
+        {
+            "file": "jpeg-update-second-credential.jpg",
+            "title": "jpeg-valid.jpg with an update manifest that carries a second credential for the same content",
+            "spec": [
+                "§9.1",
+                "§9.2"
+            ],
+            "expected": {
+                "valid": true,
+                "code": "org.example.vmr.credential_valid",
+                "effective": {
+                    "depictedPersons": 2,
+                    "minimumAge": 18,
+                    "consentScope": [
+                        "depiction",
+                        "public_distribution",
+                        "download"
+                    ],
+                    "identityAssurance": "substantial",
+                    "subjectBinding": "asset_compared"
+                }
+            }
+        },
+        {
+            "file": "jpeg-update-only-credential.jpg",
+            "title": "No credential in the content manifest; a credential for the same content in an update manifest",
+            "spec": [
+                "§9.1"
+            ],
+            "expected": {
+                "valid": false,
+                "code": null
+            }
+        },
+        {
+            "file": "jpeg-update-consent.jpg",
+            "title": "jpeg-valid.jpg with an update manifest whose cawg.consent reference would not match (section 8)",
+            "spec": [
+                "§9.1",
+                "§8"
+            ],
+            "expected": {
+                "valid": true,
+                "code": "org.example.vmr.credential_valid",
+                "effective": {
+                    "depictedPersons": 2,
+                    "minimumAge": 18,
+                    "consentScope": [
+                        "depiction",
+                        "public_distribution",
+                        "download"
+                    ],
+                    "identityAssurance": "substantial",
+                    "subjectBinding": "asset_compared"
+                }
+            }
+        },
+        {
+            "file": "jpeg-synthetic-update.jpg",
+            "title": "jpeg-synthetic.jpg with an update manifest on top: c2pa.created still comes from the content manifest",
+            "spec": [
+                "§9.1",
+                "§9.2"
+            ],
+            "expected": {
+                "valid": false,
+                "code": "org.example.vmr.synthetic_conflict"
+            }
+        },
+        {
+            "file": "jpeg-plus-status-only.jpg",
+            "title": "PLUS model release status \"unlimited\" in cawg.metadata, no credential",
+            "spec": [
+                "§8.1"
+            ],
+            "expected": {
+                "valid": false,
+                "code": null
+            }
+        },
+        {
+            "file": "jpeg-no-manifest.jpg",
+            "title": "No C2PA Manifest at all",
+            "spec": [
+                "§9.2"
+            ],
+            "expected": {
+                "valid": false,
+                "code": null
+            }
+        },
+        {
+            "file": "mp4-valid.mp4",
+            "title": "MP4 (c2pa.hash.bmff.v3), one credential covering two persons",
+            "spec": [
+                "§7.1",
+                "§9.2"
+            ],
+            "expected": {
+                "valid": true,
+                "code": "org.example.vmr.credential_valid",
+                "effective": {
+                    "depictedPersons": 2,
+                    "minimumAge": 21,
+                    "consentScope": [
+                        "depiction",
+                        "public_distribution",
+                        "download"
+                    ],
+                    "identityAssurance": "substantial",
+                    "subjectBinding": "asset_compared"
+                }
+            }
+        },
+        {
+            "file": "mp4-excerpt-no-credential.mp4",
+            "title": "Excerpt with mp4-valid.mp4 as ingredient and no credential of its own",
+            "spec": [
+                "§9.4"
+            ],
+            "expected": {
+                "valid": false,
+                "code": [
+                    "org.example.vmr.derived_unbound",
+                    null
+                ]
+            }
+        }
+    ]
+}

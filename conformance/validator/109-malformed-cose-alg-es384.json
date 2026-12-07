@@ -1,0 +1,103 @@
+{
+    "id": "malformed-cose-alg-es384",
+    "title": "alg is -35 (ES384)",
+    "spec": [
+        "§5.4"
+    ],
+    "now": "2026-12-01T12:00:00Z",
+    "freshness_seconds": 86400,
+    "mode": "asset",
+    "trust_list": {
+        "verifiers": [
+            {
+                "did": "did:web:test-verifier-a.example",
+                "status": "active",
+                "since": null,
+                "notAfter": null,
+                "maxIdentityAssurance": "high",
+                "maxSubjectBinding": "present_at_recording",
+                "keys": [
+                    {
+                        "kid": "did:web:test-verifier-a.example#key-1",
+                        "alg": "ES256",
+                        "publicKeyJwk": {
+                            "kty": "EC",
+                            "crv": "P-256",
+                            "x": "zpaoQJjvV4j2FbBXer-kqhZiVhvNAKYDQJsgQaOShI8",
+                            "y": "vOdRi98b54_FwBv930P0qS3HP8zKJbiXIVE969gh9PE"
+                        },
+                        "compromisedSince": null
+                    }
+                ],
+                "statusLists": [
+                    "https://test-verifier-a.example/status/1"
+                ]
+            },
+            {
+                "did": "did:web:test-verifier-b.example",
+                "status": "active",
+                "since": null,
+                "notAfter": null,
+                "maxIdentityAssurance": "high",
+                "maxSubjectBinding": "present_at_recording",
+                "keys": [
+                    {
+                        "kid": "did:web:test-verifier-b.example#key-1",
+                        "alg": "ES256",
+                        "publicKeyJwk": {
+                            "kty": "EC",
+                            "crv": "P-256",
+                            "x": "3Ksv5ly56aLeSf75giuMkuTSEmxmpDZf_jWZCJyZndY",
+                            "y": "RH6eJ9BOtQZ3_yFVVViPe7TrEFItN6f0zxgZ4uu1ORE"
+                        },
+                        "compromisedSince": null
+                    }
+                ],
+                "statusLists": [
+                    "https://test-verifier-b.example/status/1"
+                ]
+            }
+        ],
+        "retired": []
+    },
+    "status_lists": {
+        "https://test-verifier-a.example/status/1": "0oRYUKQBJgNuYXBwbGljYXRpb24vdmMEWCVkaWQ6d2ViOnRlc3QtdmVyaWZpZXItYS5leGFtcGxlI2tleS0xEHNhcHBsaWNhdGlvbi92Yytjb3NloFkBp3siQGNvbnRleHQiOlsiaHR0cHM6Ly93d3cudzMub3JnL25zL2NyZWRlbnRpYWxzL3YyIl0sImlkIjoiaHR0cHM6Ly90ZXN0LXZlcmlmaWVyLWEuZXhhbXBsZS9zdGF0dXMvMSIsInR5cGUiOlsiVmVyaWZpYWJsZUNyZWRlbnRpYWwiLCJCaXRzdHJpbmdTdGF0dXNMaXN0Q3JlZGVudGlhbCJdLCJpc3N1ZXIiOiJkaWQ6d2ViOnRlc3QtdmVyaWZpZXItYS5leGFtcGxlIiwidmFsaWRGcm9tIjoiMjAyNi0xMi0wMVQwNjowMDowMFoiLCJjcmVkZW50aWFsU3ViamVjdCI6eyJ0eXBlIjoiQml0c3RyaW5nU3RhdHVzTGlzdCIsInN0YXR1c1B1cnBvc2UiOiJyZXZvY2F0aW9uIiwiZW5jb2RlZExpc3QiOiJ1SDRzSUFBQUFBQUFBRS0zT01RRUFNQWdEc0I0SW1YLVZjT0JoQjRtQ0pLc0M0XzBPQUFBQUFBQUFBQUFBQUFBQUFBQUFuTlJra1BCZEFFQUFBQSJ9fVhAkx9EEVdaPydHHN5NDANgjg9+llx3vlfq9Q6vga8lCebHBIa+VpTiMMMh0oVHF4NCFLeErybBkj7yeEGGBAmg8g==",
+        "https://test-verifier-b.example/status/1": "0oRYUKQBJgNuYXBwbGljYXRpb24vdmMEWCVkaWQ6d2ViOnRlc3QtdmVyaWZpZXItYi5leGFtcGxlI2tleS0xEHNhcHBsaWNhdGlvbi92Yytjb3NloFkBo3siQGNvbnRleHQiOlsiaHR0cHM6Ly93d3cudzMub3JnL25zL2NyZWRlbnRpYWxzL3YyIl0sImlkIjoiaHR0cHM6Ly90ZXN0LXZlcmlmaWVyLWIuZXhhbXBsZS9zdGF0dXMvMSIsInR5cGUiOlsiVmVyaWZpYWJsZUNyZWRlbnRpYWwiLCJCaXRzdHJpbmdTdGF0dXNMaXN0Q3JlZGVudGlhbCJdLCJpc3N1ZXIiOiJkaWQ6d2ViOnRlc3QtdmVyaWZpZXItYi5leGFtcGxlIiwidmFsaWRGcm9tIjoiMjAyNi0xMi0wMVQwNjowMDowMFoiLCJjcmVkZW50aWFsU3ViamVjdCI6eyJ0eXBlIjoiQml0c3RyaW5nU3RhdHVzTGlzdCIsInN0YXR1c1B1cnBvc2UiOiJyZXZvY2F0aW9uIiwiZW5jb2RlZExpc3QiOiJ1SDRzSUFBQUFBQUFBRS0zT1FSRUFBQWdEb0VXemZ5cFQ3UFFCQ1VqLW0tc0FBQUFBQUFBQUFBQUFBQUFBQUFBQWxDMGdYN29SQUVBQUFBIn19WEAmn8mF73ZiQNqVuOkWAVWXTvQNaD2BOlf18Sh5Qfxc+nKmPK+oqeaNvhPAsZTYSy7HeHhap81PAidGTkuDwQw1"
+    },
+    "manifest": {
+        "c2pa_failure": null,
+        "claim_time_stamp": null,
+        "hard_binding": {
+            "alg": "sha256",
+            "hash": {
+                "bytes": "ysfSb5VRKYPCMt9RAAWi4gB82dQtaucd80UxFUX0wck="
+            }
+        },
+        "created_source_types": [],
+        "model_releases": [
+            {
+                "label": "org.example.vmr.model_release",
+                "signer_payload": {
+                    "hard_binding": {
+                        "alg": "sha256",
+                        "hash": {
+                            "bytes": "ysfSb5VRKYPCMt9RAAWi4gB82dQtaucd80UxFUX0wck="
+                        }
+                    },
+                    "sig_type": "org.example.vmr.cose_vc"
+                },
+                "signature": {
+                    "bytes": "0oRYUaQBOCIDbmFwcGxpY2F0aW9uL3ZjBFglZGlkOndlYjp0ZXN0LXZlcmlmaWVyLWEuZXhhbXBsZSNrZXktMRBzYXBwbGljYXRpb24vdmMrY29zZaBZAu57IkBjb250ZXh0IjpbImh0dHBzOi8vd3d3LnczLm9yZy9ucy9jcmVkZW50aWFscy92MiIsImh0dHBzOi8vZXhhbXBsZS5vcmcvdm1yLzAuMS9jb250ZXh0LyJdLCJ0eXBlIjpbIlZlcmlmaWFibGVDcmVkZW50aWFsIiwiVmVyaWZpZWRNb2RlbFJlbGVhc2VDcmVkZW50aWFsIl0sImlzc3VlciI6ImRpZDp3ZWI6dGVzdC12ZXJpZmllci1hLmV4YW1wbGUiLCJ2YWxpZEZyb20iOiIyMDI2LTExLTIwVDAwOjAwOjAwWiIsImNyZWRlbnRpYWxTdWJqZWN0Ijp7ImRlcGljdGVkUGVyc29ucyI6MSwiZGVwaWN0ZWRQZXJzb25zVG90YWwiOjEsIm1pbmltdW1BZ2UiOjE4LCJjb25zZW50U2NvcGUiOlsiZGVwaWN0aW9uIiwicHVibGljX2Rpc3RyaWJ1dGlvbiJdLCJpZGVudGl0eUFzc3VyYW5jZSI6InN1YnN0YW50aWFsIiwic3ViamVjdEJpbmRpbmciOiJhc3NldF9jb21wYXJlZCIsImMycGFBc3NldCI6eyJoYXJkX2JpbmRpbmciOnsiYWxnIjoic2hhMjU2IiwiaGFzaCI6InlzZlNiNVZSS1lQQ010OVJBQVdpNGdCODJkUXRhdWNkODBVeEZVWDB3Y2s9In0sInNpZ190eXBlIjoib3JnLmV4YW1wbGUudm1yLmNvc2VfdmMifX0sImNyZWRlbnRpYWxTdGF0dXMiOnsidHlwZSI6IkJpdHN0cmluZ1N0YXR1c0xpc3RFbnRyeSIsInN0YXR1c1B1cnBvc2UiOiJyZXZvY2F0aW9uIiwic3RhdHVzTGlzdEluZGV4IjoiOTAyMTAiLCJzdGF0dXNMaXN0Q3JlZGVudGlhbCI6Imh0dHBzOi8vdGVzdC12ZXJpZmllci1hLmV4YW1wbGUvc3RhdHVzLzEifX1YQAs9MImYqSMG4kL1mJPRH9wy9uXURajuyfJWwjJgN5xg0iPMRVH2U4Cl2kyDPsolBDEOv1uN/BArRUVcAO15QVU="
+                }
+            }
+        ],
+        "ingredients": []
+    },
+    "expected": {
+        "valid": false,
+        "code": "org.example.vmr.credential.malformed",
+        "credentials": {
+            "org.example.vmr.model_release": "org.example.vmr.credential.malformed"
+        }
+    }
+}

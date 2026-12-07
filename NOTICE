@@ -1,0 +1,15 @@
+Wrenseal: verified model release
+Copyright 2026 The Wrenseal contributors
+
+The specification and documentation (spec/, conformance/, docs/, README.md,
+DECISIONS.md) are
+licensed under the Creative Commons Attribution 4.0 International licence.
+See spec/LICENSE or https://creativecommons.org/licenses/by/4.0/
+
+The prototype code (prototype/) is licensed under the Apache License,
+Version 2.0. See prototype/LICENSE or https://www.apache.org/licenses/LICENSE-2.0
+
+The JSON-LD context, JSON Schema, CDDL and examples in spec/, and the test
+vectors, assets and gate cases in conformance/, may also be
+used under the Apache License, Version 2.0, so that implementations can
+include them without attribution notices in their output.

@@ -1,0 +1,55 @@
+; Verified Model Release assertion, spec v0.59 working draft.
+; Label: org.example.vmr.model_release (placeholder namespace), at most one instance per asset (spec 9.2).
+; Structure follows the CAWG identity assertion, but binds to the hard binding's
+; hash value instead of hashed URIs (spec 7.1, decision B2).
+
+model-release = {
+  "signer_payload": signer-payload-map,  ; serialised into the credential as credentialSubject.c2paAsset
+  "signature": bstr / tstr,              ; tagged COSE_Sign1 securing the credential (vc-jose-cose 3.3.1);
+                                         ; tstr only as standard base64, for tools that cannot write bstr
+  ? "pad1": bstr / tstr,                 ; reserved-size padding (spec 7.1, 7.2): only 0x00 bytes,
+  ? "pad2": bstr / tstr,                 ; or tstr of only "0" for tools that cannot write bstr
+}
+
+signer-payload-map = {
+  "hard_binding": hash-binding / merkle-binding,
+  "sig_type": "org.example.vmr.cose_vc",
+}
+
+; Copied from c2pa.hash.data, or from c2pa.hash.bmff.v3 when it has "hash".
+hash-binding = {
+  "alg": tstr,
+  "hash": bstr / tstr,                   ; tstr only as standard base64, for tools that cannot write bstr
+}
+
+; Copied from c2pa.hash.bmff.v3 without "hash" (fragmented BMFF, C2PA 2.5 16.3.2).
+merkle-binding = {
+  "alg": tstr,
+  "merkle": [+ merkle-copy],             ; copy of the assertion's merkle array (C2PA merkle-map below)
+}
+
+; A copy of a C2PA merkle-map, in which the hashes may also be standard base64 text
+; from a tool that cannot write bstr (spec 7.1).
+merkle-copy = {
+  "uniqueId": int,
+  "localId": int,
+  "count": int,
+  ? "alg": tstr,
+  ? "initHash": bstr / tstr,
+  "hashes": [1* bstr / tstr],
+  ? "fixedBlockSize": uint,
+  ? "variableBlockSizes": [1* int],
+}
+
+; As defined in C2PA 2.5 16.3.2 (BMFF-Based Hash), for reference. C2PA limits "alg" to
+; max-tstr-length; that constant is not repeated.
+merkle-map = {
+  "uniqueId": int,
+  "localId": int,
+  "count": int,
+  ? "alg": tstr,
+  ? "initHash": bstr,
+  "hashes": [1* bstr],
+  ? "fixedBlockSize": uint,
+  ? "variableBlockSizes": [1* int],
+}

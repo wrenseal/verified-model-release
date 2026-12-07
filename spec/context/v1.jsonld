@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@protected": true,
+    "VerifiedModelReleaseCredential": "https://example.org/vmr/0.1/vocab#VerifiedModelReleaseCredential",
+    "depictedPersons": {
+      "@id": "https://example.org/vmr/0.1/vocab#depictedPersons",
+      "@type": "http://www.w3.org/2001/XMLSchema#positiveInteger"
+    },
+    "depictedPersonsTotal": {
+      "@id": "https://example.org/vmr/0.1/vocab#depictedPersonsTotal",
+      "@type": "http://www.w3.org/2001/XMLSchema#positiveInteger"
+    },
+    "minimumAge": {
+      "@id": "https://example.org/vmr/0.1/vocab#minimumAge",
+      "@type": "http://www.w3.org/2001/XMLSchema#positiveInteger"
+    },
+    "consentScope": {
+      "@id": "https://example.org/vmr/0.1/vocab#consentScope",
+      "@container": "@set"
+    },
+    "identityAssurance": "https://example.org/vmr/0.1/vocab#identityAssurance",
+    "subjectBinding": "https://example.org/vmr/0.1/vocab#subjectBinding",
+    "c2paAsset": {
+      "@id": "https://example.org/vmr/0.1/vocab#c2paAsset",
+      "@type": "@json"
+    }
+  }
+}

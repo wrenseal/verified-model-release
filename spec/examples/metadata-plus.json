@@ -1,0 +1,7 @@
+{
+  "_comment": "TEST EXAMPLE. Content of a cawg.metadata assertion (CAWG Metadata Assertion 1.1) in which the producer declares the PLUS model release status; see spec section 8.1. This is the producer's own declaration, not evidence. The assertion must be written as a JSON content box, not CBOR. Remove _comment before use.",
+  "@context": {
+    "plus": "http://ns.useplus.org/ldf/xmp/1.0/"
+  },
+  "plus:ModelReleaseStatus": "http://ns.useplus.org/ldf/vocab/MR-UMR"
+}

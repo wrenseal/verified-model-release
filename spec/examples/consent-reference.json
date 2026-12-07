@@ -1,0 +1,13 @@
+{
+  "_comment": "TEST EXAMPLE. Proposed extension to cawg.consent (consent draft v0.22, pull request #5); see spec section 8. reference_type 'permission_record' is defined in the CAWG draft; field 'record' does not exist there (decisions B9 and B21). record.url is the relative JUMBF URI of the model release assertion in the same manifest; it carries no hash, because the claim already lists that assertion with its hash.",
+  "consent_references": [
+    {
+      "uri": "https://test-verifier.example/status/1",
+      "reference_type": "permission_record",
+      "consent_domain": "identity",
+      "record": {
+        "url": "self#jumbf=c2pa.assertions/org.example.vmr.model_release"
+      }
+    }
+  ]
+}

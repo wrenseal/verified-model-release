@@ -1,0 +1,560 @@
+{
+    "cases": [
+        {
+            "file": "jpeg-encoder-comment.jpg",
+            "title": "JPEG as the image library wrote it: a free-text comment block",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "File:Comment"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-clean.jpg",
+            "title": "All metadata removed before the first pass",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": true,
+                "refuse": []
+            }
+        },
+        {
+            "file": "jpeg-allowed.jpg",
+            "title": "Orientation, software, rights of a studio, PLUS model release status",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [
+                "Test Person A"
+            ],
+            "expected": {
+                "sign": true,
+                "refuse": []
+            }
+        },
+        {
+            "file": "jpeg-serial-number.jpg",
+            "title": "Serial number of the camera",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "ExifIFD:SerialNumber"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-location.jpg",
+            "title": "GPS location",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "GPS:GPSLatitude"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-recording-time.jpg",
+            "title": "Date and time of recording",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "ExifIFD:DateTimeOriginal"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-caption.jpg",
+            "title": "A caption",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "XMP-dc:Description"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-person-in-image.jpg",
+            "title": "IPTC person shown",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "XMP-iptcExt:PersonInImage"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-keyword.jpg",
+            "title": "A keyword",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "XMP-dc:Subject"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-creator-contact.jpg",
+            "title": "Creator contact details",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "XMP-iptcCore:CreatorWorkEmail"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-exif-thumbnail.jpg",
+            "title": "An EXIF thumbnail",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "IFD1:ThumbnailImage"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-document-id.jpg",
+            "title": "An identifier of a vendor",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "XMP-xmpMM:DocumentID"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-copyright-name.jpg",
+            "title": "Copyright notice naming a depicted person",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [
+                "Test Person A"
+            ],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "IFD0:Copyright"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-copyright-name.jpg",
+            "title": "The same notice, when the name is not that of a depicted person",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [
+                "Someone Else"
+            ],
+            "expected": {
+                "sign": true,
+                "refuse": []
+            }
+        },
+        {
+            "file": "png-clean.png",
+            "title": "PNG without text chunks",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": true,
+                "refuse": []
+            }
+        },
+        {
+            "file": "png-text.png",
+            "title": "PNG with a text chunk",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "PNG:Comment"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-ingredient-thumbnail.jpg",
+            "title": "A source signed with c2patool's default settings: its manifest, now an ingredient, carries thumbnails",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "c2pa.thumbnail"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-manifest-release-id.jpg",
+            "title": "cawg.metadata in the manifest with a PLUS model release ID",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "plus:ModelReleaseID"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-manifest-minor-age.jpg",
+            "title": "cawg.metadata in the manifest with the PLUS minor model age disclosure",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "plus:MinorModelAgeDisclosure"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-manifest-name.jpg",
+            "title": "cawg.metadata in the manifest naming a depicted person as creator",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [
+                "Test Person A"
+            ],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "name of a depicted person"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-manifest-name.jpg",
+            "title": "The same, when the name is not that of a depicted person",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [
+                "Someone Else"
+            ],
+            "expected": {
+                "sign": true,
+                "refuse": []
+            }
+        },
+        {
+            "file": "jpeg-claim-thumbnail-clean.jpg",
+            "title": "A claim thumbnail without metadata (not recommended, but allowed)",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": true,
+                "refuse": []
+            }
+        },
+        {
+            "file": "jpeg-claim-thumbnail-location.jpg",
+            "title": "A claim thumbnail with a GPS location",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "c2pa.thumbnail.claim",
+                    "GPS:GPSLatitude"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-synthetic.jpg",
+            "title": "c2pa.created declares trainedAlgorithmicMedia",
+            "spec": [
+                "§5.2"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "c2pa.created"
+                ]
+            }
+        },
+        {
+            "file": "mp4-clean.mp4",
+            "title": "MP4 with video and audio, metadata removed, box times zero",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": true,
+                "refuse": []
+            }
+        },
+        {
+            "file": "mov-clean.mov",
+            "title": "MOV, the same (its data handlers are technical)",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": true,
+                "refuse": []
+            }
+        },
+        {
+            "file": "mp4-encoder-name.mp4",
+            "title": "MP4 with the encoder name",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": true,
+                "refuse": []
+            }
+        },
+        {
+            "file": "mp4-creation-time.mp4",
+            "title": "Creation time set",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "QuickTime:CreateDate",
+                    "Track1:MediaCreateDate"
+                ]
+            }
+        },
+        {
+            "file": "mp4-location.mp4",
+            "title": "Location in udta",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "UserData:"
+                ]
+            }
+        },
+        {
+            "file": "mp4-title.mp4",
+            "title": "A title",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "ItemList:Title"
+                ]
+            }
+        },
+        {
+            "file": "mp4-subtitle-track.mp4",
+            "title": "A subtitle track",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "HandlerType Subtitle"
+                ]
+            }
+        },
+        {
+            "file": "mov-timecode-track.mov",
+            "title": "A timecode track",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "HandlerType Time Code"
+                ]
+            }
+        },
+        {
+            "file": "mp4-cover-art.mp4",
+            "title": "Cover art",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "CoverArt"
+                ]
+            }
+        },
+        {
+            "file": "mp4-handler-name.mp4",
+            "title": "A track handler name naming a depicted person",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [
+                "Test Person A"
+            ],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "Track1:HandlerDescription"
+                ]
+            }
+        },
+        {
+            "file": "mp4-handler-name.mp4",
+            "title": "The same handler name, when it is not that of a depicted person",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [
+                "Someone Else"
+            ],
+            "expected": {
+                "sign": true,
+                "refuse": []
+            }
+        },
+        {
+            "file": "jpeg-session-code.jpg",
+            "title": "A code value of the session, as a QR code in the scene",
+            "spec": [
+                "§7.3",
+                "§7.4"
+            ],
+            "depicted_names": [],
+            "session_codes": [
+                "052729562d858dda",
+                "a54d6ef7289fdab3"
+            ],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "session code value"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-other-qr-code.jpg",
+            "title": "A QR code with a value that is not a code value of the session",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "session_codes": [
+                "052729562d858dda",
+                "a54d6ef7289fdab3"
+            ],
+            "expected": {
+                "sign": true,
+                "refuse": []
+            }
+        },
+        {
+            "file": "mp4-session-code.mp4",
+            "title": "A code value as a QR code in the first frames only",
+            "spec": [
+                "§7.3",
+                "§7.4"
+            ],
+            "depicted_names": [],
+            "session_codes": [
+                "052729562d858dda",
+                "a54d6ef7289fdab3"
+            ],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "session code value"
+                ]
+            }
+        },
+        {
+            "file": "mp4-session-code-cut.mp4",
+            "title": "The same video with the code cut out",
+            "spec": [
+                "§7.3"
+            ],
+            "depicted_names": [],
+            "session_codes": [
+                "052729562d858dda",
+                "a54d6ef7289fdab3"
+            ],
+            "expected": {
+                "sign": true,
+                "refuse": []
+            }
+        }
+    ]
+}

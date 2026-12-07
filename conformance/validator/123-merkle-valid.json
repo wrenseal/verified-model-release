@@ -1,0 +1,146 @@
+{
+    "id": "merkle-valid",
+    "title": "Merkle hard binding (fragmented BMFF): credential, assertion and manifest agree",
+    "spec": [
+        "§7.1",
+        "§9.1"
+    ],
+    "now": "2026-12-01T12:00:00Z",
+    "freshness_seconds": 86400,
+    "mode": "asset",
+    "trust_list": {
+        "verifiers": [
+            {
+                "did": "did:web:test-verifier-a.example",
+                "status": "active",
+                "since": null,
+                "notAfter": null,
+                "maxIdentityAssurance": "high",
+                "maxSubjectBinding": "present_at_recording",
+                "keys": [
+                    {
+                        "kid": "did:web:test-verifier-a.example#key-1",
+                        "alg": "ES256",
+                        "publicKeyJwk": {
+                            "kty": "EC",
+                            "crv": "P-256",
+                            "x": "zpaoQJjvV4j2FbBXer-kqhZiVhvNAKYDQJsgQaOShI8",
+                            "y": "vOdRi98b54_FwBv930P0qS3HP8zKJbiXIVE969gh9PE"
+                        },
+                        "compromisedSince": null
+                    }
+                ],
+                "statusLists": [
+                    "https://test-verifier-a.example/status/1"
+                ]
+            },
+            {
+                "did": "did:web:test-verifier-b.example",
+                "status": "active",
+                "since": null,
+                "notAfter": null,
+                "maxIdentityAssurance": "high",
+                "maxSubjectBinding": "present_at_recording",
+                "keys": [
+                    {
+                        "kid": "did:web:test-verifier-b.example#key-1",
+                        "alg": "ES256",
+                        "publicKeyJwk": {
+                            "kty": "EC",
+                            "crv": "P-256",
+                            "x": "3Ksv5ly56aLeSf75giuMkuTSEmxmpDZf_jWZCJyZndY",
+                            "y": "RH6eJ9BOtQZ3_yFVVViPe7TrEFItN6f0zxgZ4uu1ORE"
+                        },
+                        "compromisedSince": null
+                    }
+                ],
+                "statusLists": [
+                    "https://test-verifier-b.example/status/1"
+                ]
+            }
+        ],
+        "retired": []
+    },
+    "status_lists": {
+        "https://test-verifier-a.example/status/1": "0oRYUKQBJgNuYXBwbGljYXRpb24vdmMEWCVkaWQ6d2ViOnRlc3QtdmVyaWZpZXItYS5leGFtcGxlI2tleS0xEHNhcHBsaWNhdGlvbi92Yytjb3NloFkBp3siQGNvbnRleHQiOlsiaHR0cHM6Ly93d3cudzMub3JnL25zL2NyZWRlbnRpYWxzL3YyIl0sImlkIjoiaHR0cHM6Ly90ZXN0LXZlcmlmaWVyLWEuZXhhbXBsZS9zdGF0dXMvMSIsInR5cGUiOlsiVmVyaWZpYWJsZUNyZWRlbnRpYWwiLCJCaXRzdHJpbmdTdGF0dXNMaXN0Q3JlZGVudGlhbCJdLCJpc3N1ZXIiOiJkaWQ6d2ViOnRlc3QtdmVyaWZpZXItYS5leGFtcGxlIiwidmFsaWRGcm9tIjoiMjAyNi0xMi0wMVQwNjowMDowMFoiLCJjcmVkZW50aWFsU3ViamVjdCI6eyJ0eXBlIjoiQml0c3RyaW5nU3RhdHVzTGlzdCIsInN0YXR1c1B1cnBvc2UiOiJyZXZvY2F0aW9uIiwiZW5jb2RlZExpc3QiOiJ1SDRzSUFBQUFBQUFBRS0zT01RRUFNQWdEc0I0SW1YLVZjT0JoQjRtQ0pLc0M0XzBPQUFBQUFBQUFBQUFBQUFBQUFBQUFuTlJra1BCZEFFQUFBQSJ9fVhAnhDzafduOpRLS6lsDVRxJb42Qz6Nrv/7O6cdrGdCpH6oGU0uf5n/ZSe415wGH8EdQa3eLgRzoRw9tulH6pjOOw==",
+        "https://test-verifier-b.example/status/1": "0oRYUKQBJgNuYXBwbGljYXRpb24vdmMEWCVkaWQ6d2ViOnRlc3QtdmVyaWZpZXItYi5leGFtcGxlI2tleS0xEHNhcHBsaWNhdGlvbi92Yytjb3NloFkBo3siQGNvbnRleHQiOlsiaHR0cHM6Ly93d3cudzMub3JnL25zL2NyZWRlbnRpYWxzL3YyIl0sImlkIjoiaHR0cHM6Ly90ZXN0LXZlcmlmaWVyLWIuZXhhbXBsZS9zdGF0dXMvMSIsInR5cGUiOlsiVmVyaWZpYWJsZUNyZWRlbnRpYWwiLCJCaXRzdHJpbmdTdGF0dXNMaXN0Q3JlZGVudGlhbCJdLCJpc3N1ZXIiOiJkaWQ6d2ViOnRlc3QtdmVyaWZpZXItYi5leGFtcGxlIiwidmFsaWRGcm9tIjoiMjAyNi0xMi0wMVQwNjowMDowMFoiLCJjcmVkZW50aWFsU3ViamVjdCI6eyJ0eXBlIjoiQml0c3RyaW5nU3RhdHVzTGlzdCIsInN0YXR1c1B1cnBvc2UiOiJyZXZvY2F0aW9uIiwiZW5jb2RlZExpc3QiOiJ1SDRzSUFBQUFBQUFBRS0zT1FSRUFBQWdEb0VXemZ5cFQ3UFFCQ1VqLW0tc0FBQUFBQUFBQUFBQUFBQUFBQUFBQWxDMGdYN29SQUVBQUFBIn19WECqDGRVEHLg55RvUDILzYgPx7biehT1AwLHAz1arQN4+YCt5Kh/riUhJM6RbFaxG86v875zOQ63d+9jdIOI1Aa0"
+    },
+    "manifest": {
+        "c2pa_failure": null,
+        "claim_time_stamp": null,
+        "hard_binding": {
+            "alg": "sha256",
+            "merkle": [
+                {
+                    "uniqueId": 1,
+                    "localId": 1,
+                    "count": 2,
+                    "alg": "sha256",
+                    "initHash": {
+                        "bytes": "euXcDTS1Y7VFfUqpVk2RVAvsnSa8NWEan7VEdPJEtYs="
+                    },
+                    "hashes": [
+                        {
+                            "bytes": "MmB0unhJJC/GvNZWdPkfO0WfA6qIdgCs1fwEjQrF7zE="
+                        },
+                        {
+                            "bytes": "nWxqhWg3OfQs5F5hh1kBoUv/ihkcFHYvdBlxwcH1Bgc="
+                        }
+                    ]
+                }
+            ]
+        },
+        "created_source_types": [],
+        "model_releases": [
+            {
+                "label": "org.example.vmr.model_release",
+                "signer_payload": {
+                    "hard_binding": {
+                        "alg": "sha256",
+                        "merkle": [
+                            {
+                                "uniqueId": 1,
+                                "localId": 1,
+                                "count": 2,
+                                "alg": "sha256",
+                                "initHash": {
+                                    "bytes": "euXcDTS1Y7VFfUqpVk2RVAvsnSa8NWEan7VEdPJEtYs="
+                                },
+                                "hashes": [
+                                    {
+                                        "bytes": "MmB0unhJJC/GvNZWdPkfO0WfA6qIdgCs1fwEjQrF7zE="
+                                    },
+                                    {
+                                        "bytes": "nWxqhWg3OfQs5F5hh1kBoUv/ihkcFHYvdBlxwcH1Bgc="
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "sig_type": "org.example.vmr.cose_vc"
+                },
+                "signature": {
+                    "bytes": "0oRYUKQBJgNuYXBwbGljYXRpb24vdmMEWCVkaWQ6d2ViOnRlc3QtdmVyaWZpZXItYS5leGFtcGxlI2tleS0xEHNhcHBsaWNhdGlvbi92Yytjb3NloFkDmnsiQGNvbnRleHQiOlsiaHR0cHM6Ly93d3cudzMub3JnL25zL2NyZWRlbnRpYWxzL3YyIiwiaHR0cHM6Ly9leGFtcGxlLm9yZy92bXIvMC4xL2NvbnRleHQvIl0sInR5cGUiOlsiVmVyaWZpYWJsZUNyZWRlbnRpYWwiLCJWZXJpZmllZE1vZGVsUmVsZWFzZUNyZWRlbnRpYWwiXSwiaXNzdWVyIjoiZGlkOndlYjp0ZXN0LXZlcmlmaWVyLWEuZXhhbXBsZSIsInZhbGlkRnJvbSI6IjIwMjYtMTEtMjBUMDA6MDA6MDBaIiwiY3JlZGVudGlhbFN1YmplY3QiOnsiZGVwaWN0ZWRQZXJzb25zIjoxLCJkZXBpY3RlZFBlcnNvbnNUb3RhbCI6MSwibWluaW11bUFnZSI6MTgsImNvbnNlbnRTY29wZSI6WyJkZXBpY3Rpb24iLCJwdWJsaWNfZGlzdHJpYnV0aW9uIl0sImlkZW50aXR5QXNzdXJhbmNlIjoic3Vic3RhbnRpYWwiLCJzdWJqZWN0QmluZGluZyI6ImFzc2V0X2NvbXBhcmVkIiwiYzJwYUFzc2V0Ijp7ImhhcmRfYmluZGluZyI6eyJhbGciOiJzaGEyNTYiLCJtZXJrbGUiOlt7InVuaXF1ZUlkIjoxLCJsb2NhbElkIjoxLCJjb3VudCI6MiwiYWxnIjoic2hhMjU2IiwiaW5pdEhhc2giOiJldVhjRFRTMVk3VkZmVXFwVmsyUlZBdnNuU2E4TldFYW43VkVkUEpFdFlzPSIsImhhc2hlcyI6WyJNbUIwdW5oSkpDL0d2TlpXZFBrZk8wV2ZBNnFJZGdDczFmd0VqUXJGN3pFPSIsIm5XeHFoV2czT2ZRczVGNWhoMWtCb1V2L2loa2NGSFl2ZEJseHdjSDFCZ2M9Il19XX0sInNpZ190eXBlIjoib3JnLmV4YW1wbGUudm1yLmNvc2VfdmMifX0sImNyZWRlbnRpYWxTdGF0dXMiOnsidHlwZSI6IkJpdHN0cmluZ1N0YXR1c0xpc3RFbnRyeSIsInN0YXR1c1B1cnBvc2UiOiJyZXZvY2F0aW9uIiwic3RhdHVzTGlzdEluZGV4IjoiOTAyMTAiLCJzdGF0dXNMaXN0Q3JlZGVudGlhbCI6Imh0dHBzOi8vdGVzdC12ZXJpZmllci1hLmV4YW1wbGUvc3RhdHVzLzEifX1YQLqRmQNQQ9uTmhHco4/LQ+nfdPRKi8TcYd7hS/pKt5le0eSn0dCQa1VYxiYgI0HAJRx65WfBC3MGBZfpUhreoZw="
+                }
+            }
+        ],
+        "ingredients": []
+    },
+    "expected": {
+        "valid": true,
+        "code": "org.example.vmr.credential_valid",
+        "credentials": {
+            "org.example.vmr.model_release": "org.example.vmr.credential_valid"
+        },
+        "effective": {
+            "depictedPersons": 1,
+            "minimumAge": 18,
+            "consentScope": [
+                "depiction",
+                "public_distribution"
+            ],
+            "identityAssurance": "substantial",
+            "subjectBinding": "asset_compared"
+        }
+    }
+}

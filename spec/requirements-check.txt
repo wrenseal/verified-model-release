@@ -1,0 +1,5 @@
+jsonschema==4.26.0
+cbor2==6.3.0
+PyLD==3.3.0
+# Newest prebuilt wheel for macOS arm64; later versions need a Rust toolchain to build.
+pycddl==0.3.0
