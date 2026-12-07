@@ -8,9 +8,9 @@ Every normative statement of the [specification](../spec/verified-model-release.
 | `schema` | enforced by the JSON Schema or the CDDL | 6 |
 | `partial` | some of it is tested; a realistic violation would pass | 11 |
 | `gap` | software could check it, but nothing does yet | 0 |
-| `audit` | a procedural duty, checked by audit or contract | 34 |
+| `audit` | a procedural duty, checked by audit or contract | 36 |
 | `none` | nothing can observe it, such as an option a MAY grants | 35 |
-| | total | 197 |
+| | total | 199 |
 
 Evidence: `vector:` a case in `validator/`, `asset:` a file in `assets/`, `gate:` a file in `gate/`, `proto:` a check in `prototype/tests/`, `schema:` a file in `spec/schema/`, `doc:` a document in `docs/`.
 
@@ -105,6 +105,8 @@ Evidence: `vector:` a case in `validator/`, `asset:` a file in `assets/`, `gate:
 | R-5.4-18 | SHALL | `test` | `proto:run.php:secured again with a new first pass: only c2paAsset changes; validFrom, validUntil and the status entry stay`<br>`vector:secured-again` |  |
 | R-5.4-19 | SHALL | `test` | `vector:thumbnail-claim-in-ingredient` | A claim thumbnail left in the earlier manifest is a claim thumbnail in an ingredient manifest, which a validator reports as thumbnail_present. |
 | R-5.4-20 | SHALL | `test` | `proto:run.php:secured again: the same payload bytes, now with ML-DSA-65`<br>`vector:secured-again` |  |
+| R-5.4-21 | SHALL | `audit` | `doc:verifier-requirements.md#E. Technology` | Key protection in a module that keeps the private key; checked at certification (verifier requirements E.1). |
+| R-5.4-22 | SHALL | `audit` | `doc:verifier-requirements.md#E. Technology` | The module's validation must list the key's algorithm; checked at certification (verifier requirements E.1). |
 | R-6.2-01 | MAY | `none` |  | MAY grants the verifier an option to understate; stating weaker is indistinguishable from applying weaker. |
 | R-6.3-01 | MAY | `none` |  | MAY grants the verifier an option to understate; stating weaker is indistinguishable from applying weaker. |
 | R-7.1-01 | SHOULD | `test` | `proto:c2pa.php:the model release assertion is a gathered assertion: provided by the verifier, not attributed to the claim signer` | The prototype producer is checked to list the model release assertion in gathered_assertions; validators are not required to check it. |

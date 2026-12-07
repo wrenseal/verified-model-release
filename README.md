@@ -10,12 +10,12 @@ An open specification for a C2PA assertion in which an independent verifier stat
 
 | Path | Content |
 |---|---|
-| [`spec/`](spec/) | The specification (working draft v0.59), JSON Schema, CDDL, JSON-LD context, examples, and scripts that check the text, the schemas and the traceability matrix |
+| [`spec/`](spec/) | The specification (working draft v0.60), JSON Schema, CDDL, JSON-LD context, examples, and scripts that check the text, the schemas and the traceability matrix |
 | [`conformance/`](conformance/) | A conformance test set: 171 validator vectors, 18 real C2PA files and 39 cases for the verifier's checks before signing, with a traceability matrix from every normative statement to its test |
 | [`prototype/`](prototype/) | A PHP prototype that issues, embeds and validates the credential, with its tests |
 | [`docs/`](docs/) | A security and privacy self-review (English), and three supporting notes that the traceability matrix cites: enforcement, requirements for verifiers, and unlinkability |
 | [`assets/`](assets/) | The Wrenseal logo (SVG and 512 px PNG) |
-| [`DECISIONS.md`](DECISIONS.md) | The design decisions B1 to B45 in short form |
+| [`DECISIONS.md`](DECISIONS.md) | The design decisions B1 to B46 in short form |
 | [`NOTICE`](NOTICE) | Copyright and licences |
 
 ## In brief

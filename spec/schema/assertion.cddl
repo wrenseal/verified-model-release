@@ -1,4 +1,4 @@
-; Verified Model Release assertion, spec v0.59 working draft.
+; Verified Model Release assertion, spec v0.60 working draft.
 ; Label: org.example.vmr.model_release (placeholder namespace), at most one instance per asset (spec 9.2).
 ; Structure follows the CAWG identity assertion, but binds to the hard binding's
 ; hash value instead of hashed URIs (spec 7.1, decision B2).

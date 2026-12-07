@@ -1,6 +1,6 @@
 # Conformance test set
 
-Test cases with fixed inputs and expected outcomes for the [verified model release](../spec/verified-model-release.md) (working draft v0.59). Any validator or verifier can run them to show that it follows the spec's rules, whatever language it is written in.
+Test cases with fixed inputs and expected outcomes for the [verified model release](../spec/verified-model-release.md) (working draft v0.60). Any validator or verifier can run them to show that it follows the spec's rules, whatever language it is written in.
 
 > **Test values only.** Every identity is a `did:web:test-*.example` test identity. The keys exist only to sign these cases: only their public halves are stored, and the private halves were discarded after generation. The images are generated colour gradients and shapes, and the video is an ffmpeg test pattern with a tone. Nothing is recorded, and nothing shows a person. The names in `gate/` ("Test Person A") are test strings.
 

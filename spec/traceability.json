@@ -692,6 +692,24 @@
     "note": ""
   },
   {
+    "id": "R-5.4-21",
+    "hash": "d9b8a6da",
+    "status": "audit",
+    "evidence": [
+      "doc:verifier-requirements.md#E. Technology"
+    ],
+    "note": "Key protection in a module that keeps the private key; checked at certification (verifier requirements E.1)."
+  },
+  {
+    "id": "R-5.4-22",
+    "hash": "cf5ca263",
+    "status": "audit",
+    "evidence": [
+      "doc:verifier-requirements.md#E. Technology"
+    ],
+    "note": "The module's validation must list the key's algorithm; checked at certification (verifier requirements E.1)."
+  },
+  {
     "id": "R-6.2-01",
     "hash": "11fef642",
     "status": "none",

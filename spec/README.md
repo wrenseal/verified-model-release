@@ -1,6 +1,6 @@
 # Verified Model Release: specification
 
-Working draft v0.59. Not for implementation.
+Working draft v0.60. Not for implementation.
 
 A verified model release is a third-party signed statement, bound to one C2PA asset. It says that the depicted persons were verified to be adults and consented to a stated scope. It does this without identifying them and without making their assets linkable to each other.
 

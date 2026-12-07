@@ -70,7 +70,7 @@ A credential is only as reliable as the verifier that issues it. The design make
 
 ### E. Technology
 
-1. Keys in secure hardware. One key per verifier or per period, never per person or per producer (spec §5.4). Every key is on the trust list; on theft the verifier reports the date, so that the list blocks the key from then on (spec §9.1).
+1. Keys in secure hardware: a hardware security module or cloud key management service that does not release the private key. The module's current validation (for example FIPS 140-3 or Common Criteria) lists the key's algorithm; a validation that lists only other algorithms does not count (spec §5.4 item 9, B46). One key per verifier or per period, never per person or per producer (spec §5.4). Every key is on the trust list; on theft the verifier reports the date, so that the list blocks the key from then on (spec §9.1).
 2. Status list according to spec §5.3: at least 131,072 entries, random indexes, batched publication with decoys, at least once every 24 hours. Between publications the verifier re-signs the list at least every 12 hours, without changing bits (spec §5.3 item 8, B45); otherwise it falls outside the platforms' freshness limit of 24 hours. The list must also be available to caches and mirrors. The URL of each status list is on the trust list before the first credential refers to it (spec §5.3 item 3, B37); validators fetch only those URLs.
 3. No tracking parameters and no request per asset (spec §9.1, D8).
 4. **Default values.** The verifier states `minimumAge` 18 and `identityAssurance` `substantial`, unless the producer asks for a higher value (spec §10).

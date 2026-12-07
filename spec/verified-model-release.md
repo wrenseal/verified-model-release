@@ -1,6 +1,6 @@
 # Verified Model Release
 
-**Version:** 0.59 (working draft, not for implementation)
+**Version:** 0.60 (working draft, not for implementation)
 **Date:** 2026-12-07
 
 > **Placeholders.** The namespace `org.example.vmr` and the URL prefix `https://example.org/vmr/0.1/` are placeholders. §1.1 sets out where they occur and the rules for the final namespace.
@@ -197,6 +197,10 @@ A credential attests to real persons as they were recorded. Therefore:
    - For other formats the hashed bytes depend on the size of the manifest store (§7.2 step 1), which grows by the new manifest and, for ML-DSA-65, by a signature of 3309 bytes. The producer makes a new first pass with a reserved size and the verifier checks it as in §7.2 step 2. `c2paAsset` then carries the new hard binding; nothing else in the payload changes.
 
    *Non-normative:* a verifier that secures again does so for all of its credentials that are still valid, in one run, not person by person.
+
+9. **Key protection.** A verifier SHALL hold each signing key, for credentials and for status lists, in a cryptographic module that does not release the private key, such as a hardware security module or a cloud key management service. The module's current validation, for example under FIPS 140-3 or Common Criteria, SHALL list the key's signature algorithm (item 7); a validation that lists only other algorithms does not count for that key. A validator does not check this; it is a condition for a verifier's entry on a list of trusted verifiers (§9.1).
+
+   *Non-normative:* in December 2026 ML-DSA-65 is offered by several hardware security modules and by at least two cloud key management services, and at least one hardware security module is validated under FIPS 140-3 with ML-DSA. No qualified signature creation device under eIDAS with ML-DSA was found. A verifier that wants to be anchored through an EU trusted list (§12, open issue 17) therefore uses ESP256 or ES256 for now.
 
 ## 6. Vocabularies
 
