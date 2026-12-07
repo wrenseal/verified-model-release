@@ -109,7 +109,7 @@ def write_report(statements: dict, matrix: dict, counts: Counter) -> None:
         f"| | total | {len(statements)} |",
         "",
         "Evidence: `vector:` a case in `validator/`, `asset:` a file in `assets/`, `gate:` a file in `gate/`, "
-        "`proto:` a check in `prototype/tests/`, `schema:` a file in `spec/schema/`, `doc:` a document in `docs/` (Dutch).",
+        "`proto:` a check in `prototype/tests/`, `schema:` a file in `spec/schema/`, `doc:` a document in `docs/`.",
         "",
     ]
     for status in ("gap", "partial"):

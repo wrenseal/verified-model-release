@@ -2,7 +2,7 @@
 
 
 > **Note for this copy.** This review was written against an earlier version of the specification. It refers to working notes in Dutch (the threat model, the attack analysis and the full decision record) that are not part of this copy. The decisions are summarised in [`DECISIONS.md`](../DECISIONS.md). The findings were addressed in later versions; see the decisions referenced in each finding.
-**Scope.** `spec/verified-model-release.md`, version 0.28 (working draft), as of 3 December 2026. The review also covers the companion documents the spec relies on: the threat model (`docs/probleem-en-dreigingen.md`), the attack analysis (`docs/aanvalsanalyse.md`), the design decisions B1–B22 (`docs/besluiten.md`), the requirements for verifiers (`docs/eisen-controleurs.md`) and the prototype description (`prototype/README.md`). It does not review the prototype code itself.
+**Scope.** `spec/verified-model-release.md`, version 0.28 (working draft), as of 3 December 2026. The review also covers the companion documents the spec relies on: the threat model (`docs/probleem-en-dreigingen.md`), the attack analysis (`docs/aanvalsanalyse.md`), the design decisions B1–B22 (`docs/besluiten.md`), the requirements for verifiers (`docs/verifier-requirements.md`) and the prototype description (`prototype/README.md`). It does not review the prototype code itself.
 
 **Nature of this document.** This is a self-review, written from inside the project. It is not an external audit, and it is no substitute for one. It does not change the spec. Where it suggests a change, the suggestion is part of a finding (section 3) and still needs a decision.
 
@@ -45,7 +45,7 @@ The credential holds no direct identifiers. But it is attached to an image in wh
 
 ### 1.4 How do the features deal with sensitive information?
 
-The most sensitive information, identity documents and the link between persons and assets, never enters the asset (§1, §4, §7.3). It stays in the verifier's register, which §10 recognises as likely Art. 9 GDPR data needing a DPIA. `docs/eisen-controleurs.md` C.1–C.4 sets access rules, separation of documents from the link, retention and who may inspect. The verifier also handles explicit media during the check: the first-pass file, photo originals, video excerpts and selected full originals (§7.2 step 2, §7.4). The spec forbids keeping originals and excerpts after the check (§7.4). It says nothing about the first-pass file, about copies the auditor receives, or about how these files are transferred (finding F3).
+The most sensitive information, identity documents and the link between persons and assets, never enters the asset (§1, §4, §7.3). It stays in the verifier's register, which §10 recognises as likely Art. 9 GDPR data needing a DPIA. `docs/verifier-requirements.md` C.1–C.4 sets access rules, separation of documents from the link, retention and who may inspect. The verifier also handles explicit media during the check: the first-pass file, photo originals, video excerpts and selected full originals (§7.2 step 2, §7.4). The spec forbids keeping originals and excerpts after the check (§7.4). It says nothing about the first-pass file, about copies the auditor receives, or about how these files are transferred (finding F3).
 
 ### 1.5 Does exposed data carry related but distinct information that may not be obvious?
 
@@ -162,7 +162,7 @@ The spec addresses the first three well. The last two lead to findings F1, F2, F
 | **Distribution platform** | Usually a validator; may re-sign with an update manifest (§9.1, B19), or make derived assets (§9.4, B7). | What is in the file, plus uploader account data outside the spec. |
 | **Status list host / mirror** | Publishes the verifier's `BitstringStatusListCredential`; often the verifier itself (§5.3, §9.1 step 6). | Nothing per person; sees scheduled fetches. |
 | **Trusted-verifier list operator** | Publishes a signed list of verifiers with status, levels and keys (§9.1 step 3, B10). | Nothing about P. |
-| **Auditor / certification body** | May request originals from the producer and evidence from the verifier (§7.4, `eisen-controleurs.md` G.2). | Whatever it requests in an audit. |
+| **Auditor / certification body** | May request originals from the producer and evidence from the verifier (§7.4, `verifier-requirements.md` G.2). | Whatever it requests in an audit. |
 | **Manifest repository** | Holds registered manifests and answers soft binding queries (§9.3). | Manifests, including thumbnails; the soft binding values queried. |
 | **CAWG consent authority** | Not used. §8 points `uri` at the shared status list instead of a per-participant authority, and the rationale in §8 explains why a per-participant record is avoided. A producer may add other consent references outside this specification (§8 step 1, §12 issue 7). | Nothing in this design. |
 
@@ -170,7 +170,7 @@ The spec addresses the first three well. The last two lead to findings F1, F2, F
 
 | # | Flow | Content | Spec |
 |---|---|---|---|
-| F-a | P ↔ verifier | Identity proofing, age, consent per scope, withdrawal | §1 (out of scope), §5.3 items 4 and 7, `eisen-controleurs.md` B, D |
+| F-a | P ↔ verifier | Identity proofing, age, consent per scope, withdrawal | §1 (out of scope), §5.3 items 4 and 7, `verifier-requirements.md` B, D |
 | F-b | Producer ↔ verifier (session) | Code values served; hashes of originals sent within 6 h (7 days for hardware-signed devices) | §7.4 |
 | F-c | Producer → verifier (per asset) | First-pass file, `signer_payload`, shot list, photo originals, video excerpts, selected full originals | §7.2 step 2, §7.4 |
 | F-d | Verifier → producer | Secured credential | §7.2 step 3 |
@@ -180,7 +180,7 @@ The spec addresses the first three well. The last two lead to findings F1, F2, F
 | F-h | Validator ← verifier's DID host | DID document, on a schedule | §9.1 |
 | F-i | Validator ← trust list operator | Whole signed list, or scheduled TRQP queries per verifier | §9.1 |
 | F-j | Validator → repository | A few soft binding values, `byBinding` | §9.3 |
-| F-k | Auditor ↔ producer, verifier | Originals in full, register evidence | §7.4, `eisen-controleurs.md` G.2 |
+| F-k | Auditor ↔ producer, verifier | Originals in full, register evidence | §7.4, `verifier-requirements.md` G.2 |
 | F-l | Platform → derived asset / update manifest | New manifest, possibly a new credential requested from the verifier | §9.1, §9.4, B7, B19 |
 
 ### 2.3 Linking
@@ -193,7 +193,7 @@ The spec addresses the first three well. The last two lead to findings F1, F2, F
 | Revocation pattern: P's bits flip together | F-g, successive lists | Fixed schedule, decoys, optional spreading chosen by P (§5.3 items 5 and 7; §10; B8; B17) | **medium-high** (already known: H4) | Unlinkable revocation needs cryptography without a profile (§12 issue 3) |
 | Reinstatement pattern: bits flip back together | F-g | Reinstatement permitted (§5.3 item 6). Unclear in spec whether decoys ever flip back, or whether reinstatements are spread | medium | Finding F10 |
 | Same verifier DID across a person's assets | F-e | Verifier is shared with all its clients; §10 warns about small verifiers | medium (already known: D7) | Depends on verifier size; organisational |
-| Stable attribute values (age 18/21, assurance, scope) | F-e | §10 SHOULD: lowest values and one fixed set per producer; `eisen-controleurs.md` E.4 | medium (already known: M1) | Normative status of §10 (F13); scope bundles not adopted (M1) |
+| Stable attribute values (age 18/21, assurance, scope) | F-e | §10 SHOULD: lowest values and one fixed set per producer; `verifier-requirements.md` E.4 | medium (already known: M1) | Normative status of §10 (F13); scope bundles not adopted (M1) |
 | Issuance timing | F-e | `validFrom` truncated to the day (§5.1); no credential time stamp (§5.4 item 4) | low | §10 accepts that one session shares a day |
 | Claim time stamp precision | F-e | Not addressed. Producers SHOULD obtain one (§9.1). It is per asset and not shared across a person's assets | low | — |
 | Claim signer certificate stable across a producer's assets | F-e | Not addressed. §7.3 covers assertions and ingredient manifests, not the claim signature | **high** for people producing alone | Finding F2 |
@@ -218,7 +218,7 @@ The spec addresses the first three well. The last two lead to findings F1, F2, F
 | Claim signer certificate naming a person who produces alone | F-e | Not addressed | **high** | Finding F2 |
 | GPS or owner name in EXIF/XMP | F-e | Not addressed | **high** | Finding F1 |
 | Unredacted ingredient thumbnail showing a face that the final asset hides | F-e, F-f | §7.3 general rule; redaction SHOULD (§7.3) | medium | Finding F4 |
-| Compelled disclosure at the verifier | Register | Register is outside the spec; GDPR and trust list requirements (§10; `eisen-controleurs.md` C; D11) | medium (already known: D11) | Organisational |
+| Compelled disclosure at the verifier | Register | Register is outside the spec; GDPR and trust list requirements (§10; `verifier-requirements.md` C; D11) | medium (already known: D11) | Organisational |
 | Verifier DID as a pointer to whoever holds the identity | F-e | None possible; the verifier must be named for trust (§9.1 step 3) | medium (already known: D11, A6) | — |
 | Verifier logs of the session code channel (IP addresses, device data, geolocation) | F-b | §7.4 lists what goes into the register; it does not limit logs of the code and hash service | low-medium | Finding F15 |
 
@@ -229,9 +229,9 @@ The spec addresses the first three well. The last two lead to findings F1, F2, F
 | Threat | Where | Mitigation in the spec | Residual | Open item |
 |---|---|---|---|---|
 | The credential is a signed, durable statement that the person in the image was checked and consented, and it survives in copies after revocation | F-e | It names no one (§1); the signature attributes the claim to the verifier, not to P (§5.4). Revocation is visible as a bit, not as a reason (§5.3) | low-medium | Copies cannot be recalled; this is inherent |
-| P cannot deny having been checked, to an adversary who also obtains the register | Register | Register access limits (`eisen-controleurs.md` C.4) | medium (already known: D11) | — |
+| P cannot deny having been checked, to an adversary who also obtains the register | Register | Register access limits (`verifier-requirements.md` C.4) | medium (already known: D11) | — |
 | Verifier attribution (wanted non-repudiation) | F-e | Every credential is attributable to one verifier; signing keys are on the trust list (§9.1; B5; B17) | — | Desired property, not a threat |
-| A credential presented as proof of voluntariness | Platforms | `eisen-controleurs.md` D.4: a credential is not proof of voluntariness | medium (already known: M6) | Consider stating it in §10 or §11 as well |
+| A credential presented as proof of voluntariness | Platforms | `verifier-requirements.md` D.4: a credential is not proof of voluntariness | medium (already known: M6) | Consider stating it in §10 or §11 as well |
 
 ### 2.6 Detecting
 
@@ -254,10 +254,10 @@ The spec addresses the first three well. The last two lead to findings F1, F2, F
 | Threat | Where | Mitigation in the spec | Residual | Open item |
 |---|---|---|---|---|
 | Verifier retains the first-pass file (the final, possibly explicit asset) | F-c | §7.4 forbids keeping originals and excerpts. Unclear in spec for the first-pass file | medium | Finding F3 |
-| Originals sent to the auditor are retained, or sent insecurely | F-k | Not addressed in the spec; `eisen-controleurs.md` G.2 allows the request | medium | Finding F3 |
+| Originals sent to the auditor are retained, or sent insecurely | F-k | Not addressed in the spec; `verifier-requirements.md` G.2 allows the request | medium | Finding F3 |
 | Producer must keep originals for as long as any credential is valid | Producer | §7.4: a condition of issuing | medium | Proportionate to the fraud risk (K2); a retention end is bounded by `validUntil` or revocation only |
 | Repository keeps serving manifests (with thumbnails) after the person withdraws | F-f | Not addressed; §9.3 even relies on the repository to report `revoked` | medium | Finding F5 |
-| Register contents beyond need | Register | §10; `eisen-controleurs.md` C.1–C.3 | low-medium (already known: D11) | — |
+| Register contents beyond need | Register | §10; `verifier-requirements.md` C.1–C.3 | low-medium (already known: D11) | — |
 | Ingredient manifests with richer internal data | F-e | Redaction SHOULD (§7.3; D9) | low | — |
 | Credential plus image treated as non-personal by platforms | F-e | §10 discusses only the register | medium | Finding F8 |
 
@@ -267,13 +267,13 @@ The spec addresses the first three well. The last two lead to findings F1, F2, F
 
 | Threat | Where | Mitigation in the spec | Residual | Open item |
 |---|---|---|---|---|
-| P cannot withdraw without the producer | F-a | `eisen-controleurs.md` D.1: directly at the verifier, never via a producer account; D.2 maximum delay | low (already known: M6, resolved) | — |
+| P cannot withdraw without the producer | F-a | `verifier-requirements.md` D.1: directly at the verifier, never via a producer account; D.2 maximum delay | low (already known: M6, resolved) | — |
 | P does not understand the speed-versus-hiding trade-off of spread revocation | F-a | §5.3 item 7: the verifier SHALL explain, P decides | low | — |
 | P is not told that withdrawal cannot recall copies, or undo `ai_training` already done | F-a | Not addressed | low-medium | Finding F17 |
 | P is not involved when a credential for a derived asset is issued | F-l | §9.4 non-normative note and B7 point 4 describe issuance from the register. Unclear in spec whether P is informed, or whether `derivative_works` is required | medium | Finding F9 |
-| P cannot see which assets the verifier has covered | Register | `eisen-controleurs.md` C.4: access for the person | low | — |
+| P cannot see which assets the verifier has covered | Register | `verifier-requirements.md` C.4: access for the person | low | — |
 | Persons without recognised identity evidence are excluded | F-a | Stated deliberately (§11; B10 point 6) | — (accepted) | — |
-| Coercion | F-a | Not preventable; verifier speaks to P without the producer (`eisen-controleurs.md` B.3, D.4) | medium (already known: M6, D17) | — |
+| Coercion | F-a | Not preventable; verifier speaks to P without the producer (`verifier-requirements.md` B.3, D.4) | medium (already known: M6, D17) | — |
 
 ### 2.9 Non-compliance
 
@@ -281,13 +281,13 @@ The spec addresses the first three well. The last two lead to findings F1, F2, F
 
 | Threat | Where | Mitigation in the spec | Residual | Open item |
 |---|---|---|---|---|
-| Register as Art. 9 GDPR data without an exception or DPIA | Register | §10 names Art. 9(2) and Art. 35(3)(b); `eisen-controleurs.md` C.2 | low-medium (already known) | — |
-| Withdrawal harder than giving consent (Art. 7(3)) | F-a | `eisen-controleurs.md` D.1 | low | — |
+| Register as Art. 9 GDPR data without an exception or DPIA | Register | §10 names Art. 9(2) and Art. 35(3)(b); `verifier-requirements.md` C.2 | low-medium (already known) | — |
+| Withdrawal harder than giving consent (Art. 7(3)) | F-a | `verifier-requirements.md` D.1 | low | — |
 | Platforms and repositories process credential-plus-image without a legal basis | F-e, F-f | Not addressed | medium | Finding F8 |
 | Retention of media at the verifier and auditor without a defined end | F-c, F-k | Partly (§7.4) | medium | Finding F3 |
 | Non-normative section carries SHOULDs that conformance tests cannot rely on | §10 | — | low | Finding F13 |
 | Divergence from the CAWG consent draft (`record` instead of `bound_actor`) | F-e | Stated openly as a proposed extension (§8; B9; B21) | medium (already known: M5) | Depends on CAWG |
-| Key management best practice (hardware keys, rotation, compromise date) | Verifier | `eisen-controleurs.md` E.1; §9.1 key record (B17) | low | Acceptance of keys not on the list is unclear (finding F6) |
+| Key management best practice (hardware keys, rotation, compromise date) | Verifier | `verifier-requirements.md` E.1; §9.1 key record (B17) | low | Acceptance of keys not on the list is unclear (finding F6) |
 
 ---
 
@@ -310,9 +310,9 @@ Ranked high, medium, low. "New" means the review did not find the point in the s
 ### Medium
 
 **F3. Retention and transfer of media sent to the verifier and auditor (new).** *Addressed in spec v0.34 (decision B28).*
-*What.* §7.4 forbids the verifier from keeping "original recordings or excerpts after its check". The first-pass file, which is the full final asset (§7.2 step 2), is not mentioned. Neither is retention by the auditor of originals it requests (§7.4; `eisen-controleurs.md` G.2), nor any requirement on how these files are transferred.
+*What.* §7.4 forbids the verifier from keeping "original recordings or excerpts after its check". The first-pass file, which is the full final asset (§7.2 step 2), is not mentioned. Neither is retention by the auditor of originals it requests (§7.4; `verifier-requirements.md` G.2), nor any requirement on how these files are transferred.
 *Why it matters.* These are likely the most sensitive files in the system: explicit, unredacted and tied to a named session in the register. Keeping them creates a breach target that the design otherwise avoids.
-*Suggested handling.* Extend the no-retention rule in §7.4 to the first-pass file and to auditor copies. Add a transfer requirement (encrypted in transit, no third-party storage) to `eisen-controleurs.md`.
+*Suggested handling.* Extend the no-retention rule in §7.4 to the first-pass file and to auditor copies. Add a transfer requirement (encrypted in transit, no third-party storage) to `verifier-requirements.md`.
 
 **F4. Thumbnails are not named in §7.3 (new).** *Addressed in spec v0.32 (decision B26).*
 *What.* C2PA manifests commonly carry a claim thumbnail and ingredient thumbnails. §7.3's general rule arguably covers them, but it lists only metadata fields. An ingredient thumbnail can show an unblurred or uncropped original, where the published asset hid a face, tattoo or location. §9.3 even suggests that a person compare an asset "with the thumbnail in the recovered manifest".
@@ -359,11 +359,11 @@ Ranked high, medium, low. "New" means the review did not find the point in the s
 
 **F14. Padding length and encoding choices as a small side channel (new).** *Addressed in spec v0.38 (§10, decision B31).* §7.1 forces padding to be zero-valued but leaves its length free. B22 and §7.1 let several fields be bytes or base64 text. Both choices can vary by tool, or be set on purpose by a claim signer. The claim signer can already write arbitrary assertions, so the extra exposure is small. It is a fingerprint of the producing tool rather than of a person. *Handling:* mention in §10 that a producer's tool choices are visible, and keep tool-level fingerprints out of the person-level analysis.
 
-**F15. Logs of the session code and hash channel (new).** *Addressed in `eisen-controleurs.md` C.5 (decision B31).* §7.4 lists what the verifier keeps (hashes, shot lists, code intervals). It says nothing about operational logs of the code and hash service: IP addresses, device identifiers, app location data. These logs reveal when and where shoots happen. *Handling:* add a data-minimisation line to `eisen-controleurs.md` C for this service.
+**F15. Logs of the session code and hash channel (new).** *Addressed in `verifier-requirements.md` C.5 (decision B31).* §7.4 lists what the verifier keeps (hashes, shot lists, code intervals). It says nothing about operational logs of the code and hash service: IP addresses, device identifiers, app location data. These logs reveal when and where shoots happen. *Handling:* add a data-minimisation line to `verifier-requirements.md` C for this service.
 
 **F16. Update manifests and later manifests added by platforms (new).** *Addressed in spec v0.38 (§7.3, §10, decision B31).* Validators ignore model release assertions in update manifests (§9.1), and §7.3 binds only "a manifest carrying this assertion". A platform that re-signs with an update manifest (B19) can add its own assertions, such as an uploader account ID. For self-publishing persons, that ID is the same across all their assets. This is outside the producer's control. *Handling:* add a recommendation in §10 that platforms adding update manifests to such assets follow §7.3.
 
-**F17. Limits of withdrawal are not explained to the person (new).** *Addressed in `eisen-controleurs.md` B.3 (decision B31).* §5.3 item 7 requires the verifier to explain the spreading trade-off. Nothing requires it to explain the limits of withdrawal: copies already distributed stay in circulation, and consent to `ai_training` (§6.1) cannot be undone for models already trained. *Handling:* add to `eisen-controleurs.md` B.3 that the verifier explains these limits when consent is given.
+**F17. Limits of withdrawal are not explained to the person (new).** *Addressed in `verifier-requirements.md` B.3 (decision B31).* §5.3 item 7 requires the verifier to explain the spreading trade-off. Nothing requires it to explain the limits of withdrawal: copies already distributed stay in circulation, and consent to `ai_training` (§6.1) cannot be undone for models already trained. *Handling:* add to `verifier-requirements.md` B.3 that the verifier explains these limits when consent is given.
 
 **F18. §1 overstates who can link a statement to persons (new; wording).** *Addressed in spec v0.38 (§1, decision B31).* §1 says "Only the third party that performed the verification can relate a statement to the persons it covers". The threat model (§2) says the producer also knows P's identity, because the producer met P. The producer also knows which assets P appears in. *Handling:* rephrase §1 to say that nothing in the statement or its status check lets anyone except the verifier, and the producer who made the asset, relate it to persons.
 
@@ -378,7 +378,7 @@ These points came up again in the analysis. They are covered in the attack analy
 | Network traffic on encounter (DID, status) | M2; B17; §9.1 | Resolved for validators of this spec (see F7 for consent consumers) |
 | Unprotected COSE header as free space | M3; B17; §5.4 item 5 | Resolved |
 | Verifier key theft with `did:web` | M4; B17; §9.1 | Resolved for theft (see F6 for domain takeover) |
-| Withdrawal under the producer's control | M6; `eisen-controleurs.md` D.1, D.4 | Resolved organisationally |
+| Withdrawal under the producer's control | M6; `verifier-requirements.md` D.1, D.4 | Resolved organisationally |
 | Watermark copied to trigger removal | L1; B17; §9.3 | Resolved (human review) |
 | Stale status lists | L2; B17; §9.1 step 6 | Resolved (24 h SHOULD) |
 | Old material of a then-minor | K2; B16; §5.2; §7.4; §11 | Resolved, with residual risk for the session code route |
@@ -386,7 +386,7 @@ These points came up again in the analysis. They are covered in the attack analy
 | Same person counted twice | H1; B18; §9.2 | Resolved (one verifier per asset) |
 | Consent via ingredient manifests | C7, W1; §9.4; §8 | Resolved in this spec; raised with CAWG |
 | Small verifiers narrow the anonymity set | D7; §10 | Accepted residual |
-| Compelled disclosure of the register | D11; §10; `eisen-controleurs.md` C | Organisational |
+| Compelled disclosure of the register | D11; §10; `verifier-requirements.md` C | Organisational |
 | Face recognition from content | Threat model §6; §10 | Out of scope |
 
 ---
@@ -414,20 +414,20 @@ On the process side, the handling of media the verifier and auditor receive (F3)
 
 | Category | What changed since v0.28 | Effect | Residual | Open item |
 |---|---|---|---|---|
-| **Linking** | `validUntil` only at the start of a quarter (§5.1, B34) | A person's own assets no longer dominate one exact date; `docs/niet-koppelbaarheid.md` part A | low | — |
+| **Linking** | `validUntil` only at the start of a quarter (§5.1, B34) | A person's own assets no longer dominate one exact date; `docs/unlinkability.md` part A | low | — |
 | Linking | Decoys from a total drawn first, in both directions (§5.3 item 5, B29, B34) | The number of changes per publication no longer reveals how many are real; part B | low | — |
 | Linking | Spreading of withdrawals, with its limit stated to the person (§5.3 item 7, §10, B35) | Honest about what spreading achieves; does not change H4 | **medium-high** (known: H4) | §12 issue 3 |
 | Linking | A code value must appear in every original: on a card or screen in a photo, within the first 10 seconds of a video (§7.4 route 2) | Nothing requires it to be removed before publication. A published photo or video that still shows it carries a 64-bit value shared by every asset from the same 15-minute interval, and recorded in the verifier's register | **medium** | **N1** |
 | Linking | The producer's `cawg.identity` may reference `cawg.consent` (§8, §9 preamble) | Same per-producer value as the claim certificate. §7.3 already forbids one that names a depicted person; §10 discusses only the certificate | low | N4 |
 | Linking | Single status list URL until full; no partitioning; URLs on the trust list (§5.3 item 3, B37) | Partitioning by producer would be visible to anyone comparing assets with the published URLs | low | — |
-| **Identifying** | Session code route keeps hashes, receipt times and code intervals (§7.4) | The register now shows when each recording of a session was made, to the quarter hour. Access is limited (`eisen-controleurs.md` C.4), but this adds to what compelled disclosure yields | low-medium (known: D11) | N2 |
+| **Identifying** | Session code route keeps hashes, receipt times and code intervals (§7.4) | The register now shows when each recording of a session was made, to the quarter hour. Access is limited (`verifier-requirements.md` C.4), but this adds to what compelled disclosure yields | low-medium (known: D11) | N2 |
 | Identifying | A code value visible in a published asset (as N1) | Anyone who obtains the register, or a copy of its code intervals, can go from the published pixels to the session, without the credential | medium | **N1** |
 | **Non-repudiation** | Hashes of every original are kept for as long as a credential is valid (§7.4) | If an original leaks, its hash ties it to a session in the register. This helps the person prove where a leak came from, and harms them if the register is disclosed | low-medium (known: D11) | N2 |
 | **Detecting** | Status list URLs come from the trust list, not from assets (§9.1, B37); validators read no DID documents (B25); `uri` retrieval rule for consent consumers (§8, B29) | A new verifier's first asset no longer triggers a fetch. The detecting threats of 2.6 for status lists are closed | low | — |
-| Detecting | Session code service during a shoot | Covered by `eisen-controleurs.md` C.5 (logs at most 7 days, no location) | low | — |
+| Detecting | Session code service during a shoot | Covered by `verifier-requirements.md` C.5 (logs at most 7 days, no location) | low | — |
 | **Data disclosure** | No retention of originals, excerpts and first-pass files, by verifier or auditor; encryption in transit (§7.4, B28) | F3 closed | low | — |
 | Data disclosure | `thumbnail_present` is reported, not rejected (§7.3, B38) | The validator learns that a forbidden thumbnail is in circulation. Nothing says what a platform does with the thumbnail it then keeps displaying or serving | low | N3 |
-| **Unawareness** | The person is told the limits of spreading and of withdrawal (§5.3 item 7, `eisen-controleurs.md` B.3) | F17 closed | low | — |
+| **Unawareness** | The person is told the limits of spreading and of withdrawal (§5.3 item 7, `verifier-requirements.md` B.3) | F17 closed | low | — |
 | Unawareness | The session code route records the times of recordings | Not among what the verifier explains to the person | low | N2 |
 | **Non-compliance** | Requirements stated as SHALL in normative sections; checked by `spec/check-text.py` | F13 closed | — | — |
 | Non-compliance | The producer keeps all originals for as long as any credential from the session is valid (§7.4) | Unchanged since v0.28 (see 2.7). With quarterly `validUntil` this can be years | medium (known) | — |
@@ -439,10 +439,10 @@ On the process side, the handling of media the verifier and auditor receive (F3)
 *Why it matters.* The value is random and secret until served, so it identifies one 15-minute interval of one session. Every asset that shows the same value is then visibly from the same 15 minutes of the same session, and so shows the same persons. That is the link §1 says a third party cannot make from the statement. It holds for content where faces are not shown, where content-based linking would fail. Anyone with access to the register can also go straight from the image to the session.
 *Suggested handling.* Add to §7.3 that the published asset SHALL NOT show a code value. Let the verifier check this on the first-pass file: it knows the code values of the session, and a machine-readable code can be detected by software. Add a gate case to `conformance/gate/` with a generated test image showing a code. Note in §7.4 that the shot list may refer to a part of an original without the code, since the excerpt that shows it goes to the verifier separately.
 
-**N2. The register shows when recordings were made (new, low-medium).** *Addressed in `eisen-controleurs.md` B.3 and C.3 (decision B42).*
+**N2. The register shows when recordings were made (new, low-medium).** *Addressed in `verifier-requirements.md` B.3 and C.3 (decision B42).*
 *What.* §7.4 keeps, per session, the hashes, when they were received, and the intervals of the code values. Together these give the time of each recording to within 15 minutes, for as long as a credential is valid.
 *Why it matters.* This is more precise than the issuance day the credential shows. It is needed for audits, so it cannot simply be dropped. Under compelled disclosure (D11) it shows the timing of a person's sessions in detail. The person is not told about it.
-*Suggested handling.* No spec change. Add to `eisen-controleurs.md` B.3 that the verifier tells the person what the register keeps under this route. Add to C.3 that, once no credential from a session is valid any more, the hashes and times of that session are deleted.
+*Suggested handling.* No spec change. Add to `verifier-requirements.md` B.3 that the verifier tells the person what the register keeps under this route. Add to C.3 that, once no credential from a session is valid any more, the hashes and times of that session are deleted.
 
 **N3. What a platform does after `thumbnail_present` (new, low).** *Addressed in spec v0.51 (§7.3, decision B42).*
 *What.* B38 made a forbidden thumbnail a notice, not a failure. §9.3 asks platforms not to show the claim thumbnail of a revoked manifest. A thumbnail reported by the notice is not covered by that.

@@ -16,7 +16,7 @@ What the set does not cover:
 
 - the verifier's check of age, identity, consent and recordings (§5.2, §7.4). These are procedures, checked by audit, not by software;
 - the issuer's rules for status indexes and decoys (§5.3). They are statistical, and only the verifier's register shows them;
-- the rules for producers, platforms and repositories that nothing can check (see `docs/handhaving.md`, Dutch, layer D).
+- the rules for producers, platforms and repositories that nothing can check (see `docs/enforcement.md`, layer D).
 
 [`traceability.md`](traceability.md) lists every normative statement of the spec, and which case, prototype check, schema or audit covers it. Statements marked `gap` or `partial` say what case would close them. `spec/check-traceability.py` fails when a statement changes and its trace does not.
 

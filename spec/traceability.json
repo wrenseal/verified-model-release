@@ -4,7 +4,7 @@
     "hash": "995601c2",
     "status": "audit",
     "evidence": [],
-    "note": "Placeholder use outside testing is a producer/verifier duty for the trust list operator; neither handhaving.md nor eisen-controleurs.md covers it."
+    "note": "Placeholder use outside testing is a producer/verifier duty for the trust list operator; neither enforcement.md nor verifier-requirements.md covers it."
   },
   {
     "id": "R-1.1-02",
@@ -194,28 +194,28 @@
     "evidence": [
       "proto:run.php:a person under 18: no credential",
       "proto:run.php:no consent to depiction: no credential",
-      "doc:handhaving.md"
+      "doc:enforcement.md"
     ],
-    "note": "The prototype issuer refuses a minor and a missing depiction consent; real verifiers are covered by audit (handhaving.md layer B)."
+    "note": "The prototype issuer refuses a minor and a missing depiction consent; real verifiers are covered by audit (enforcement.md layer B)."
   },
   {
     "id": "R-5.2-06",
     "hash": "412f0113",
     "status": "audit",
     "evidence": [
-      "doc:eisen-controleurs.md#B. De controle zelf (D14)",
-      "doc:handhaving.md"
+      "doc:verifier-requirements.md#B. The check itself (D14)",
+      "doc:enforcement.md"
     ],
-    "note": "Establishing the earliest recording date D via the routes in 7.4 is procedural; handhaving.md marks it untested (procedure)."
+    "note": "Establishing the earliest recording date D via the routes in 7.4 is procedural; enforcement.md marks it untested (procedure)."
   },
   {
     "id": "R-5.2-07",
     "hash": "4561d76a",
     "status": "audit",
     "evidence": [
-      "doc:eisen-controleurs.md#B. De controle zelf (D14)"
+      "doc:verifier-requirements.md#B. The check itself (D14)"
     ],
-    "note": "The source of D (not producer statement, metadata or time stamp) is only checkable by audit of the verifier's register, per eisen B.2 and B.7."
+    "note": "The source of D (not producer statement, metadata or time stamp) is only checkable by audit of the verifier's register, per verifier requirements B.2 and B.7."
   },
   {
     "id": "R-5.2-08",
@@ -235,9 +235,9 @@
     "hash": "79dafc7c",
     "status": "audit",
     "evidence": [
-      "doc:eisen-controleurs.md#B. De controle zelf (D14)"
+      "doc:verifier-requirements.md#B. The check itself (D14)"
     ],
-    "note": "Whether a depicted person was synthetically altered needs human judgement by the verifier; covered by eisen B.5."
+    "note": "Whether a depicted person was synthetically altered needs human judgement by the verifier; covered by verifier requirements B.5."
   },
   {
     "id": "R-5.2-10",
@@ -254,9 +254,9 @@
     "status": "audit",
     "evidence": [
       "proto:c2pa.php:asset changed after the first pass (for example a late watermark): the producer refuses, and says why",
-      "doc:eisen-controleurs.md#B. De controle zelf (D14)"
+      "doc:verifier-requirements.md#B. The check itself (D14)"
     ],
-    "note": "Byte equality of first pass and final asset is enforced by the producer tool; the verifier's comparison of persons in the final file is audit (eisen B.4)."
+    "note": "Byte equality of first pass and final asset is enforced by the producer tool; the verifier's comparison of persons in the final file is audit (verifier requirements B.4)."
   },
   {
     "id": "R-5.2-12",
@@ -275,9 +275,9 @@
     "hash": "934a5fda",
     "status": "none",
     "evidence": [
-      "doc:handhaving.md"
+      "doc:enforcement.md"
     ],
-    "note": "Producer SHOULD on request behaviour; handhaving.md layer D lists it as uncheckable by anyone."
+    "note": "Producer SHOULD on request behaviour; enforcement.md layer D lists it as uncheckable by anyone."
   },
   {
     "id": "R-5.2-14",
@@ -303,19 +303,19 @@
     "evidence": [
       "proto:run.php:status list indexes are random, not sequential",
       "proto:run.php:different status list indexes",
-      "doc:eisen-controleurs.md#E. Techniek"
+      "doc:verifier-requirements.md#E. Technology"
     ],
-    "note": "A seeded allocator is tested for order and spread; that a real service uses a CSPRNG stays an audit (handhaving.md)."
+    "note": "A seeded allocator is tested for order and spread; that a real service uses a CSPRNG stays an audit (enforcement.md)."
   },
   {
     "id": "R-5.3-03",
     "hash": "43b7f100",
     "status": "audit",
     "evidence": [
-      "doc:eisen-controleurs.md#E. Techniek",
-      "doc:handhaving.md"
+      "doc:verifier-requirements.md#E. Technology",
+      "doc:enforcement.md"
     ],
-    "note": "Derivation of the index from person, producer or time is not observable from issued credentials; auditor samples the register (handhaving.md layer C)."
+    "note": "Derivation of the index from person, producer or time is not observable from issued credentials; auditor samples the register (enforcement.md layer C)."
   },
   {
     "id": "R-5.3-04",
@@ -331,18 +331,18 @@
     "hash": "21cd6050",
     "status": "audit",
     "evidence": [
-      "doc:handhaving.md"
+      "doc:enforcement.md"
     ],
-    "note": "Use of a single list URL is visible only across many credentials; handhaving.md assigns it to the auditor."
+    "note": "Use of a single list URL is visible only across many credentials; enforcement.md assigns it to the auditor."
   },
   {
     "id": "R-5.3-06",
     "hash": "a6a5f5d8",
     "status": "audit",
     "evidence": [
-      "doc:handhaving.md"
+      "doc:enforcement.md"
     ],
-    "note": "Partitioning of lists is visible only across a verifier's credentials; handhaving.md assigns it to the auditor."
+    "note": "Partitioning of lists is visible only across a verifier's credentials; enforcement.md assigns it to the auditor."
   },
   {
     "id": "R-5.3-07",
@@ -389,7 +389,7 @@
     "hash": "164175d3",
     "status": "audit",
     "evidence": [
-      "doc:niet-koppelbaarheid.md"
+      "doc:unlinkability.md"
     ],
     "note": "Depends on the verifier's volume of withdrawals; the prototype uses 8..40."
   },
@@ -435,26 +435,26 @@
     "hash": "c854d784",
     "status": "audit",
     "evidence": [
-      "doc:eisen-controleurs.md#D. Intrekking",
-      "doc:handhaving.md"
+      "doc:verifier-requirements.md#D. Revocation",
+      "doc:enforcement.md"
     ],
-    "note": "Offering to spread revocations is a procedural duty (eisen D.2, handhaving.md row on 5.3 items 4 and 7); the prototype has no spreading."
+    "note": "Offering to spread revocations is a procedural duty (verifier requirements D.2, enforcement.md row on 5.3 items 4 and 7); the prototype has no spreading."
   },
   {
     "id": "R-5.3-17",
     "hash": "000abe8a",
     "status": "audit",
     "evidence": [
-      "doc:eisen-controleurs.md#D. Intrekking"
+      "doc:verifier-requirements.md#D. Revocation"
     ],
-    "note": "Explaining the trade-off to the person is procedural; eisen D.2 mentions spreading on request but not the explanation."
+    "note": "Explaining the trade-off to the person is procedural; verifier requirements D.2 mentions spreading on request but not the explanation."
   },
   {
     "id": "R-5.3-18",
     "hash": "e4a45d1b",
     "status": "audit",
     "evidence": [
-      "doc:niet-koppelbaarheid.md"
+      "doc:unlinkability.md"
     ],
     "note": "What the verifier tells the person is a procedural duty; the numbers behind it are in part C."
   },
@@ -463,10 +463,10 @@
     "hash": "b0554de0",
     "status": "audit",
     "evidence": [
-      "doc:eisen-controleurs.md#E. Techniek",
+      "doc:verifier-requirements.md#E. Technology",
       "proto:run.php:signing the status list again keeps every bit"
     ],
-    "note": "The prototype signs again only when called; signing at least every 12 hours is the real service's duty, checked by audit (eisen-controleurs.md E.2). A validator sees only a list older than its freshness policy (status_unavailable)."
+    "note": "The prototype signs again only when called; signing at least every 12 hours is the real service's duty, checked by audit (verifier-requirements.md E.2). A validator sees only a list older than its freshness policy (status_unavailable)."
   },
   {
     "id": "R-5.3-20",
@@ -482,7 +482,7 @@
     "hash": "1e262ab3",
     "status": "audit",
     "evidence": [
-      "doc:eisen-controleurs.md#E. Techniek"
+      "doc:verifier-requirements.md#E. Technology"
     ],
     "note": "The publication calendar is the real service's duty; the prototype publishes when called."
   },
@@ -513,10 +513,10 @@
     "status": "audit",
     "evidence": [
       "proto:run.php:COSE protected headers identical (one verifier-wide key, no time stamp)",
-      "doc:eisen-controleurs.md#E. Techniek",
-      "doc:handhaving.md"
+      "doc:verifier-requirements.md#E. Technology",
+      "doc:enforcement.md"
     ],
-    "note": "Real verifiers are covered by audit (eisen E.1); the prototype check only catches per-person keys, not per-producer keys."
+    "note": "Real verifiers are covered by audit (verifier requirements E.1); the prototype check only catches per-person keys, not per-producer keys."
   },
   {
     "id": "R-5.4-04",
@@ -925,7 +925,7 @@
     "status": "partial",
     "evidence": [
       "proto:c2pa.php:no internal person reference anywhere in the manifest store",
-      "doc:handhaving.md",
+      "doc:enforcement.md",
       "gate:jpeg-manifest-release-id.jpg",
       "gate:jpeg-manifest-minor-age.jpg",
       "gate:jpeg-manifest-name.jpg"
@@ -952,7 +952,7 @@
       "gate:mp4-session-code.mp4",
       "gate:mp4-session-code-cut.mp4"
     ],
-    "note": "Machine-readable codes, in images and in every video frame. A code value shown as text is a verifier procedure, checked by audit (eisen-controleurs.md B.7)."
+    "note": "Machine-readable codes, in images and in every video frame. A code value shown as text is a verifier procedure, checked by audit (verifier-requirements.md B.7)."
   },
   {
     "id": "R-7.3-04",
@@ -964,7 +964,7 @@
       "gate:mp4-session-code.mp4",
       "gate:mp4-session-code-cut.mp4"
     ],
-    "note": "Machine-readable codes, in images and in every video frame. A code value shown as text is a verifier procedure, checked by audit (eisen-controleurs.md B.7)."
+    "note": "Machine-readable codes, in images and in every video frame. A code value shown as text is a verifier procedure, checked by audit (verifier-requirements.md B.7)."
   },
   {
     "id": "R-7.3-05",
@@ -1124,16 +1124,16 @@
     "hash": "b4790a79",
     "status": "audit",
     "evidence": [
-      "doc:handhaving.md"
+      "doc:enforcement.md"
     ],
-    "note": "Producer duty outside the hard binding; handhaving.md layer D says nobody can check it."
+    "note": "Producer duty outside the hard binding; enforcement.md layer D says nobody can check it."
   },
   {
     "id": "R-7.3-19",
     "hash": "91b665f4",
     "status": "none",
     "evidence": [
-      "doc:handhaving.md"
+      "doc:enforcement.md"
     ],
     "note": "SHOULD whose trigger (producer is depicted) is not observable to any checker."
   },
@@ -1149,9 +1149,9 @@
     "hash": "2fd3db91",
     "status": "audit",
     "evidence": [
-      "doc:handhaving.md"
+      "doc:enforcement.md"
     ],
-    "note": "Platform behaviour after the check; handhaving.md layer D lists it as unenforced (SHOULD)."
+    "note": "Platform behaviour after the check; enforcement.md layer D lists it as unenforced (SHOULD)."
   },
   {
     "id": "R-7.4-01",
@@ -1174,9 +1174,9 @@
     "hash": "8a4271d5",
     "status": "audit",
     "evidence": [
-      "doc:eisen-controleurs.md#B. De controle zelf (D14)"
+      "doc:verifier-requirements.md#B. The check itself (D14)"
     ],
-    "note": "Choice of route for D is audited (eisen B.2); handhaving.md marks section 7.4 as not tested."
+    "note": "Choice of route for D is audited (verifier requirements B.2); enforcement.md marks section 7.4 as not tested."
   },
   {
     "id": "R-7.4-04",
@@ -1256,48 +1256,48 @@
     "hash": "6c7bbb2a",
     "status": "audit",
     "evidence": [
-      "doc:eisen-controleurs.md#B. De controle zelf (D14)",
-      "doc:handhaving.md"
+      "doc:verifier-requirements.md#B. The check itself (D14)",
+      "doc:enforcement.md"
     ],
-    "note": "Deletion and purpose limitation are audited (eisen B.10, handhaving C)."
+    "note": "Deletion and purpose limitation are audited (verifier requirements B.10, enforcement C)."
   },
   {
     "id": "R-7.4-12",
     "hash": "12a62b92",
     "status": "audit",
     "evidence": [
-      "doc:eisen-controleurs.md#B. De controle zelf (D14)"
+      "doc:verifier-requirements.md#B. The check itself (D14)"
     ],
-    "note": "Auditor deletion duty, eisen B.10."
+    "note": "Auditor deletion duty, verifier requirements B.10."
   },
   {
     "id": "R-7.4-13",
     "hash": "a5c2aeb4",
     "status": "audit",
     "evidence": [
-      "doc:eisen-controleurs.md#B. De controle zelf (D14)",
-      "doc:handhaving.md"
+      "doc:verifier-requirements.md#B. The check itself (D14)",
+      "doc:enforcement.md"
     ],
-    "note": "Encryption in transit, eisen B.10 and handhaving C."
+    "note": "Encryption in transit, verifier requirements B.10 and enforcement C."
   },
   {
     "id": "R-7.4-14",
     "hash": "e3167df2",
     "status": "audit",
     "evidence": [
-      "doc:eisen-controleurs.md#B. De controle zelf (D14)"
+      "doc:verifier-requirements.md#B. The check itself (D14)"
     ],
-    "note": "No third-party storage except bound processors, eisen B.10."
+    "note": "No third-party storage except bound processors, verifier requirements B.10."
   },
   {
     "id": "R-7.4-15",
     "hash": "a43bc61f",
     "status": "audit",
     "evidence": [
-      "doc:eisen-controleurs.md#B. De controle zelf (D14)",
-      "doc:handhaving.md"
+      "doc:verifier-requirements.md#B. The check itself (D14)",
+      "doc:enforcement.md"
     ],
-    "note": "Producer retention duty as a condition of issuing, eisen B.9 and handhaving C."
+    "note": "Producer retention duty as a condition of issuing, verifier requirements B.9 and enforcement C."
   },
   {
     "id": "R-7.4-16",
@@ -1420,7 +1420,7 @@
     "evidence": [
       "proto:run.php:validating an asset with a cawg.consent reference makes no network request: not its uri, not the status list, not the @context (spec 1.1, 8, 9.1)"
     ],
-    "note": "The prototype validator never fetches the uri while validating; consumers of cawg.consent outside this specification cannot be tested (handhaving.md layer D)."
+    "note": "The prototype validator never fetches the uri while validating; consumers of cawg.consent outside this specification cannot be tested (enforcement.md layer D)."
   },
   {
     "id": "R-8-10",
@@ -1558,12 +1558,12 @@
   },
   {
     "id": "R-9.1-08",
-    "hash": "4aec92bb",
+    "hash": "b7b33578",
     "status": "audit",
     "evidence": [
-      "doc:handhaving.md"
+      "doc:enforcement.md"
     ],
-    "note": "Who maintains a trust list is organisational; handhaving.md layer C and 'Wat ontbreekt' item 1 cover the missing list operator."
+    "note": "Who maintains a trust list is organisational; enforcement.md layer C and 'Wat ontbreekt' item 1 cover the missing list operator."
   },
   {
     "id": "R-9.1-09",
@@ -1595,7 +1595,7 @@
     "hash": "7a3d54b9",
     "status": "audit",
     "evidence": [],
-    "note": "Second-channel confirmation of a new key is a list operator procedure; handhaving.md does not list it."
+    "note": "Second-channel confirmation of a new key is a list operator procedure; enforcement.md does not list it."
   },
   {
     "id": "R-9.1-12",
@@ -1645,7 +1645,7 @@
     "hash": "e2c56fc4",
     "status": "none",
     "evidence": [],
-    "note": "How a validator requests status lists is network behaviour, not visible in its result; vectors forbid fetching altogether (handhaving.md layer D)."
+    "note": "How a validator requests status lists is network behaviour, not visible in its result; vectors forbid fetching altogether (enforcement.md layer D)."
   },
   {
     "id": "R-9.1-17",
@@ -1674,7 +1674,7 @@
     "hash": "8a4495a7",
     "status": "audit",
     "evidence": [],
-    "note": "Publication form of a trust list is a list operator duty; handhaving.md does not cover it."
+    "note": "Publication form of a trust list is a list operator duty; enforcement.md does not cover it."
   },
   {
     "id": "R-9.1-20",
@@ -1737,7 +1737,7 @@
     "hash": "443865b3",
     "status": "none",
     "evidence": [],
-    "note": "User interface presentation is outside the validator result and not covered by handhaving.md."
+    "note": "User interface presentation is outside the validator result and not covered by enforcement.md."
   },
   {
     "id": "R-9.2-03",
@@ -1856,27 +1856,27 @@
     "hash": "f2f80b17",
     "status": "audit",
     "evidence": [
-      "doc:handhaving.md"
+      "doc:enforcement.md"
     ],
-    "note": "Platform moderation process; handhaving.md layer D says nobody can check it."
+    "note": "Platform moderation process; enforcement.md layer D says nobody can check it."
   },
   {
     "id": "R-9.3-12",
     "hash": "6758dd83",
     "status": "audit",
     "evidence": [
-      "doc:handhaving.md"
+      "doc:enforcement.md"
     ],
-    "note": "Repository/platform display behaviour; handhaving.md layer D lists it as unchecked."
+    "note": "Repository/platform display behaviour; enforcement.md layer D lists it as unchecked."
   },
   {
     "id": "R-9.3-13",
     "hash": "f6904ac5",
     "status": "audit",
     "evidence": [
-      "doc:handhaving.md"
+      "doc:enforcement.md"
     ],
-    "note": "Organisational separation of repository and verifier; handhaving.md layer D lists it as SHALL without control."
+    "note": "Organisational separation of repository and verifier; enforcement.md layer D lists it as SHALL without control."
   },
   {
     "id": "R-9.3-14",
@@ -1957,7 +1957,7 @@
     "hash": "f532cda7",
     "status": "audit",
     "evidence": [
-      "doc:handhaving.md"
+      "doc:enforcement.md"
     ],
     "note": "Verifier procedure at issuance; the prototype issuer refuses without derivative_works (run.php Scenario 5) but that check label is not in the evidence index."
   },
@@ -1966,7 +1966,7 @@
     "hash": "c5f472aa",
     "status": "audit",
     "evidence": [
-      "doc:handhaving.md"
+      "doc:enforcement.md"
     ],
     "note": "Verifier procedure; needs the source consent from the register, nothing in the prototype compares the derived scope with the source."
   },
@@ -1976,8 +1976,8 @@
     "status": "audit",
     "evidence": [
       "proto:run.php:a withdrawal also finds the derived credential",
-      "doc:handhaving.md"
+      "doc:enforcement.md"
     ],
-    "note": "Register duty of the verifier, audited per handhaving.md layer C; the prototype issuer check covers its own register only."
+    "note": "Register duty of the verifier, audited per enforcement.md layer C; the prototype issuer check covers its own register only."
   }
 ]
