@@ -1,4 +1,4 @@
-<img src="assets/wrenseal.svg" alt="Wrenseal logo: a line drawing of a wren whose tail and back form a check mark" width="96" align="right">
+<p align="center"><img src="assets/wrenseal.svg" alt="Wrenseal logo: a line drawing of a wren whose tail and back form a check mark" width="128"></p>
 
 # Wrenseal: verified model release
 
