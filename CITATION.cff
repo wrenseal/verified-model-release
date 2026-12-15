@@ -8,7 +8,7 @@ abstract: >-
   assets linkable to each other.
 type: software
 version: "0.9"
-date-released: "YYYY-MM-DD"
+date-released: "2026-12-15"
 license:
   - CC-BY-4.0
   - Apache-2.0
