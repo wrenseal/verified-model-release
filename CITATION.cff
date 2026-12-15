@@ -7,7 +7,9 @@ abstract: >-
   depicted in one asset, without identifying them and without making their
   assets linkable to each other.
 type: software
-version: "0.9"
+repository-code: "https://github.com/wrenseal/verified-model-release"
+version: "0.9.2"
+doi: "10.5281/zenodo.25239106"
 date-released: "2026-12-15"
 license:
   - CC-BY-4.0
