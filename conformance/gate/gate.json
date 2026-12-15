@@ -4,7 +4,7 @@
             "file": "jpeg-encoder-comment.jpg",
             "title": "JPEG as the image library wrote it: a free-text comment block",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -18,7 +18,7 @@
             "file": "jpeg-clean.jpg",
             "title": "All metadata removed before the first pass",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -30,7 +30,7 @@
             "file": "jpeg-allowed.jpg",
             "title": "Orientation, software, rights of a studio, PLUS model release status",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [
                 "Test Person A"
@@ -44,7 +44,7 @@
             "file": "jpeg-serial-number.jpg",
             "title": "Serial number of the camera",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -58,7 +58,7 @@
             "file": "jpeg-location.jpg",
             "title": "GPS location",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -72,7 +72,7 @@
             "file": "jpeg-recording-time.jpg",
             "title": "Date and time of recording",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -86,7 +86,7 @@
             "file": "jpeg-caption.jpg",
             "title": "A caption",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -100,7 +100,7 @@
             "file": "jpeg-person-in-image.jpg",
             "title": "IPTC person shown",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -114,7 +114,7 @@
             "file": "jpeg-keyword.jpg",
             "title": "A keyword",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -128,7 +128,7 @@
             "file": "jpeg-creator-contact.jpg",
             "title": "Creator contact details",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -142,7 +142,7 @@
             "file": "jpeg-exif-thumbnail.jpg",
             "title": "An EXIF thumbnail",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -156,7 +156,7 @@
             "file": "jpeg-document-id.jpg",
             "title": "An identifier of a vendor",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -170,7 +170,7 @@
             "file": "jpeg-copyright-name.jpg",
             "title": "Copyright notice naming a depicted person",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [
                 "Test Person A"
@@ -186,7 +186,7 @@
             "file": "jpeg-copyright-name.jpg",
             "title": "The same notice, when the name is not that of a depicted person",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [
                 "Someone Else"
@@ -197,10 +197,40 @@
             }
         },
         {
+            "file": "jpeg-provenance-shared-host.jpg",
+            "title": "Remote manifest on a repository shared by many producers",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [
+                "Test Person A"
+            ],
+            "expected": {
+                "sign": true,
+                "refuse": []
+            }
+        },
+        {
+            "file": "jpeg-provenance-person-host.jpg",
+            "title": "Remote manifest on a host named after a depicted person",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [
+                "Test Person A"
+            ],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "XMP-dcterms:Provenance"
+                ]
+            }
+        },
+        {
             "file": "png-clean.png",
             "title": "PNG without text chunks",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -212,7 +242,7 @@
             "file": "png-text.png",
             "title": "PNG with a text chunk",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -226,7 +256,7 @@
             "file": "jpeg-ingredient-thumbnail.jpg",
             "title": "A source signed with c2patool's default settings: its manifest, now an ingredient, carries thumbnails",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -240,7 +270,7 @@
             "file": "jpeg-manifest-release-id.jpg",
             "title": "cawg.metadata in the manifest with a PLUS model release ID",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -254,7 +284,7 @@
             "file": "jpeg-manifest-minor-age.jpg",
             "title": "cawg.metadata in the manifest with the PLUS minor model age disclosure",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -268,7 +298,7 @@
             "file": "jpeg-manifest-name.jpg",
             "title": "cawg.metadata in the manifest naming a depicted person as creator",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [
                 "Test Person A"
@@ -282,23 +312,65 @@
         },
         {
             "file": "jpeg-manifest-name.jpg",
-            "title": "The same, when the name is not that of a depicted person",
+            "title": "The same, when the name is not that of a depicted person: dc:creator is not on the allowlist",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [
                 "Someone Else"
             ],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "dc:creator"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-manifest-location.jpg",
+            "title": "A metadata assertion in the manifest with a location",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "exif:GPSLatitude"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-manifest-allowed.jpg",
+            "title": "A metadata assertion in the manifest with only allowed properties",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
             "expected": {
                 "sign": true,
                 "refuse": []
             }
         },
         {
+            "file": "jpeg-manifest-embedded-data.jpg",
+            "title": "An embedded data assertion in the manifest",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "embedded content"
+                ]
+            }
+        },
+        {
             "file": "jpeg-claim-thumbnail-clean.jpg",
             "title": "A claim thumbnail without metadata (not recommended, but allowed)",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -310,7 +382,7 @@
             "file": "jpeg-claim-thumbnail-location.jpg",
             "title": "A claim thumbnail with a GPS location",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -325,7 +397,7 @@
             "file": "jpeg-synthetic.jpg",
             "title": "c2pa.created declares trainedAlgorithmicMedia",
             "spec": [
-                "§5.2"
+                "§4.2"
             ],
             "depicted_names": [],
             "expected": {
@@ -339,7 +411,7 @@
             "file": "mp4-clean.mp4",
             "title": "MP4 with video and audio, metadata removed, box times zero",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -351,7 +423,7 @@
             "file": "mov-clean.mov",
             "title": "MOV, the same (its data handlers are technical)",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -363,7 +435,7 @@
             "file": "mp4-encoder-name.mp4",
             "title": "MP4 with the encoder name",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -375,7 +447,7 @@
             "file": "mp4-creation-time.mp4",
             "title": "Creation time set",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -390,7 +462,7 @@
             "file": "mp4-location.mp4",
             "title": "Location in udta",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -404,7 +476,7 @@
             "file": "mp4-title.mp4",
             "title": "A title",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -418,7 +490,7 @@
             "file": "mp4-subtitle-track.mp4",
             "title": "A subtitle track",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -432,7 +504,7 @@
             "file": "mov-timecode-track.mov",
             "title": "A timecode track",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -446,7 +518,7 @@
             "file": "mp4-cover-art.mp4",
             "title": "Cover art",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "expected": {
@@ -460,7 +532,7 @@
             "file": "mp4-handler-name.mp4",
             "title": "A track handler name naming a depicted person",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [
                 "Test Person A"
@@ -476,7 +548,7 @@
             "file": "mp4-handler-name.mp4",
             "title": "The same handler name, when it is not that of a depicted person",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [
                 "Someone Else"
@@ -490,13 +562,13 @@
             "file": "jpeg-session-code.jpg",
             "title": "A code value of the session, as a QR code in the scene",
             "spec": [
-                "§7.3",
-                "§7.4"
+                "§6",
+                "§7.2"
             ],
             "depicted_names": [],
             "session_codes": [
-                "052729562d858dda",
-                "a54d6ef7289fdab3"
+                "6f7cc092476c11c8",
+                "b3af84f71e0692a7"
             ],
             "expected": {
                 "sign": false,
@@ -509,12 +581,12 @@
             "file": "jpeg-other-qr-code.jpg",
             "title": "A QR code with a value that is not a code value of the session",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "session_codes": [
-                "052729562d858dda",
-                "a54d6ef7289fdab3"
+                "6f7cc092476c11c8",
+                "b3af84f71e0692a7"
             ],
             "expected": {
                 "sign": true,
@@ -525,13 +597,13 @@
             "file": "mp4-session-code.mp4",
             "title": "A code value as a QR code in the first frames only",
             "spec": [
-                "§7.3",
-                "§7.4"
+                "§6",
+                "§7.2"
             ],
             "depicted_names": [],
             "session_codes": [
-                "052729562d858dda",
-                "a54d6ef7289fdab3"
+                "6f7cc092476c11c8",
+                "b3af84f71e0692a7"
             ],
             "expected": {
                 "sign": false,
@@ -544,13 +616,352 @@
             "file": "mp4-session-code-cut.mp4",
             "title": "The same video with the code cut out",
             "spec": [
-                "§7.3"
+                "§6"
             ],
             "depicted_names": [],
             "session_codes": [
-                "052729562d858dda",
-                "a54d6ef7289fdab3"
+                "6f7cc092476c11c8",
+                "b3af84f71e0692a7"
             ],
+            "expected": {
+                "sign": true,
+                "refuse": []
+            }
+        },
+        {
+            "file": "mp4-edit-list-hidden-code.mp4",
+            "title": "The code frames kept in the media data, left out of the presentation by an edit list",
+            "spec": [
+                "§6",
+                "§7.2"
+            ],
+            "depicted_names": [],
+            "session_codes": [
+                "6f7cc092476c11c8",
+                "b3af84f71e0692a7"
+            ],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "session code value"
+                ]
+            }
+        },
+        {
+            "file": "mp4-two-video-tracks.mp4",
+            "title": "Two video tracks: players differ in which one they show",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "more than one video track"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-secondary-image.jpg",
+            "title": "A JPEG with a second image in Multi-Picture Format",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "secondary image (MPF"
+                ]
+            }
+        },
+        {
+            "file": "png-animated.png",
+            "title": "An animated PNG (its default image is shown by decoders that do not animate)",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "animation (APNG)"
+                ]
+            }
+        },
+        {
+            "file": "tif-two-pages.tif",
+            "title": "A TIFF with two pages",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "more than one page (TIFF"
+                ]
+            }
+        },
+        {
+            "file": "pdf-two-pages.pdf",
+            "title": "A PDF with two pages",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "more than one page (PDF"
+                ]
+            }
+        },
+        {
+            "file": "heic-two-images.heic",
+            "title": "A HEIF file with a second image item",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "secondary image (HEIF"
+                ]
+            }
+        },
+        {
+            "file": "heic-depth-map.heic",
+            "title": "A HEIF file with a depth map as auxiliary image",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "secondary image (HEIF"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-trailer.jpg",
+            "title": "A JPEG with a second image after the end of the image",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "data after the end of the image"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-other-jumbf.jpg",
+            "title": "A JPEG with a JUMBF box other than the C2PA manifest store",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "JUMBF box other than the C2PA manifest store"
+                ]
+            }
+        },
+        {
+            "file": "png-private-chunk.png",
+            "title": "A PNG with a private chunk",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "PNG: chunk prVt"
+                ]
+            }
+        },
+        {
+            "file": "png-gamma.png",
+            "title": "A PNG with a gamma that only some decoders apply (gAMA without sRGB)",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "PNG: gAMA other than sRGB"
+                ]
+            }
+        },
+        {
+            "file": "mp4-sei-user-data.mp4",
+            "title": "An MP4 with user data in the video stream (H.264 SEI)",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "SEI message"
+                ]
+            }
+        },
+        {
+            "file": "mp4-extra-mdat.mp4",
+            "title": "An MP4 with a second mdat box that no sample references",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "more than one mdat box"
+                ]
+            }
+        },
+        {
+            "file": "mp4-free-content.mp4",
+            "title": "An MP4 with text in a free box",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "free box with content"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-manifest-title.jpg",
+            "title": "The claim title is a file name",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "claim dc:title"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-manifest-action-text.jpg",
+            "title": "An action with a time, a description and free parameters",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "action when",
+                    "action description",
+                    "action parameters.note"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-manifest-other-assertion.jpg",
+            "title": "An assertion that is not on the list",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "assertion not on the list"
+                ]
+            }
+        },
+        {
+            "file": "jpeg-manifest-assertion-metadata.jpg",
+            "title": "Assertion metadata with a time on the actions assertion",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "assertion metadata"
+                ]
+            }
+        },
+        {
+            "file": "mp4-two-audio-tracks.mp4",
+            "title": "Two audio tracks: players differ in which one they play",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "more than one audio track"
+                ]
+            }
+        },
+        {
+            "file": "mp4-hevc-clean.mp4",
+            "title": "HEVC without SEI",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": true,
+                "refuse": []
+            }
+        },
+        {
+            "file": "mp4-hevc-config-sei.mp4",
+            "title": "HEVC with the encoder's settings as SEI in the decoder configuration",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "SEI message in the decoder configuration"
+                ]
+            }
+        },
+        {
+            "file": "mp4-hdr-hlg.mp4",
+            "title": "HLG video (high dynamic range), signalled in the coded stream while the container says unspecified",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
+            "expected": {
+                "sign": false,
+                "refuse": [
+                    "colour color_transfer arib-std-b67"
+                ]
+            }
+        },
+        {
+            "file": "mp4-bt709-colour.mp4",
+            "title": "BT.709 colour signalled in the coded stream, a colour box in the container",
+            "spec": [
+                "§6"
+            ],
+            "depicted_names": [],
             "expected": {
                 "sign": true,
                 "refuse": []

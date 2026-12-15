@@ -2,54 +2,18 @@
 
 # Wrenseal: verified model release
 
-An open specification for a C2PA assertion in which an independent verifier states, with a signature, that the people shown in an image or video were checked: they were adults at the time of recording, and they consented to a stated use. It does this without saying who they are. Two assets with the same person cannot be linked through the assertion.
+A verified model release is a C2PA assertion in which an independent verifier states, in a signed and revocable credential, that it checked the age and consent of the persons depicted in one asset. It does this without identifying them, and without making their assets linkable to each other.
 
-**Status:** working draft. Not for production use. All identities, keys and hashes are test values.
+**Status:** candidate v0.9. Not for production use while the namespace is a placeholder (Appendix D of the specification). From this version on, the content changes only for a reason from outside: a finding of an implementer, a list operator or a verifier, a change in C2PA or CAWG, or an error. Trial implementations are welcome.
 
-## What is here
+## Contents
 
-| Path | Content |
+| Folder | Content |
 |---|---|
-| [`spec/`](spec/) | The specification (working draft v0.60), JSON Schema, CDDL, JSON-LD context, examples, and scripts that check the text, the schemas and the traceability matrix |
-| [`conformance/`](conformance/) | A conformance test set: 171 validator vectors, 18 real C2PA files and 39 cases for the verifier's checks before signing, with a traceability matrix from every normative statement to its test |
-| [`prototype/`](prototype/) | A PHP prototype that issues, embeds and validates the credential, with its tests |
-| [`docs/`](docs/) | A security and privacy self-review (English), and three supporting notes that the traceability matrix cites: enforcement, requirements for verifiers, and unlinkability |
-| [`assets/`](assets/) | The Wrenseal logo (SVG and 512 px PNG) |
-| [`DECISIONS.md`](DECISIONS.md) | The design decisions B1 to B46 in short form |
-| [`NOTICE`](NOTICE) | Copyright and licences |
+| [`spec/`](spec/README.md) | The specification, JSON Schema, CDDL, JSON-LD context and examples |
+| [`conformance/`](conformance/README.md) | Validator vectors with exact expected results, real asset cases, and first-pass files a verifier must refuse |
 
-## In brief
-
-- **The credential.** A W3C Verifiable Credential (2.0), secured as COSE_Sign1 in the same way as a CAWG identity claims aggregation credential. It contains only facts that hold for everyone it covers: how many people, the minimum age, the shared consent scope, and the weakest level of checking. Two assets with the same person cannot be linked through it.
-- **The binding.** The credential is bound to the asset's C2PA hard binding. The producer learns it from a first signing pass with reserved space; the verifier checks that first-pass file before it signs.
-- **Revocation.** When a person withdraws consent, the verifier sets a bit at a random index in a W3C Bitstring Status List, published on a fixed schedule with decoys. Validators download lists whole; nobody learns which asset is checked.
-- **Trust.** Validators follow a list of trusted verifiers: status, end of certification, the highest levels a verifier may claim, and each key with its algorithm.
-- **Signature algorithms.** ESP256, ES256 and the post-quantum ML-DSA-65. A list can retire an algorithm from a date announced in advance; credentials are secured again before that date.
-- **Session code route.** For recordings that a verifier does not attend, a short-lived code shown in the recording ties it to a session the verifier registered. The code is never visible in the published asset.
-- **Formats.** Tested with JPEG, PNG, GIF, TIFF, WebP, AVIF, HEIC, SVG and PDF, and for video MP4, MOV, AVI and fragmented MP4 (DASH).
-- **Derived assets.** An excerpt or compilation needs its own credential. A revoked source still revokes an excerpt that has none.
-
-## Running the tests
-
-PHP 8.3 or later. The C2PA tests also need c2patool 0.29 and ffmpeg; the gate cases for visible codes need zbar.
-
-```
-php prototype/tests/run.php            # simulated manifests
-php prototype/tests/c2pa.php           # real image and video files
-php prototype/tests/session.php        # the session code route
-php prototype/tests/conformance.php    # the conformance test set against the prototype
-```
-
-The Python checks need a virtual environment with the packages in `spec/requirements-check.txt`:
-
-```
-python3 -m venv .venv && .venv/bin/pip install -r spec/requirements-check.txt
-.venv/bin/python -I spec/check-text.py
-.venv/bin/python -I spec/check-schemas.py
-.venv/bin/python -I spec/check-traceability.py
-```
-
-See [`prototype/README.md`](prototype/README.md) for what is real and what is simulated, and [`conformance/README.md`](conformance/README.md) for the vector format.
+All test material is generated: neutral test images and videos, test keys and `did:web` test identities.
 
 ## Related discussion
 
@@ -57,9 +21,13 @@ See [`prototype/README.md`](prototype/README.md) for what is real and what is si
 - CAWG consent assertion, issue #8 (consent in an ingredient manifest): <https://github.com/decentralized-identity/cawg-consent-assertion/issues/8>
 - CAWG consent assertion, issue #11 (verifiable credentials for consent): <https://github.com/decentralized-identity/cawg-consent-assertion/issues/11>
 
-## Licence
+## License
 
-- The specification and the other documentation (`spec/`, `conformance/`, `docs/`, `assets/`, this README, `DECISIONS.md`): [Creative Commons Attribution 4.0 International](spec/LICENSE) (CC BY 4.0).
-- The prototype code (`prototype/`): [Apache License 2.0](prototype/LICENSE).
+- The text of the specification (`spec/verified-model-release.md`, `spec/README.md`) and this README are licensed under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0); see [`LICENSE-SPEC`](LICENSE-SPEC).
+- Everything else, including the schemas, the JSON-LD context, the examples, the conformance set and the logo in `assets/`, is licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0); see [`LICENSE`](LICENSE). Schemas, examples and vectors can therefore be copied into implementations without the attribution terms of CC BY.
 
 Copyright 2026 The Wrenseal contributors.
+
+## Citing
+
+Cite a released version, not the repository: see [`CITATION.cff`](CITATION.cff). Earlier working drafts, with a prototype and supporting notes, remain in the history of this repository; they are superseded by this version.

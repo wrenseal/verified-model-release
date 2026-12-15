@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you refer to this specification, please cite the released version."
+title: "Verified Model Release"
+abstract: >-
+  A C2PA assertion in which an independent verifier states, in a signed and
+  revocable credential, that it checked the age and consent of the persons
+  depicted in one asset, without identifying them and without making their
+  assets linkable to each other.
+type: software
+version: "0.9"
+date-released: "YYYY-MM-DD"
+license:
+  - CC-BY-4.0
+  - Apache-2.0
+authors:
+  - name: "The Wrenseal contributors"
+keywords:
+  - C2PA
+  - CAWG
+  - consent
+  - verifiable credentials
+  - model release
