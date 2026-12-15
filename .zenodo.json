@@ -1,0 +1,14 @@
+{
+  "title": "Verified Model Release",
+  "upload_type": "publication",
+  "publication_type": "technicalnote",
+  "description": "<p>An open specification for a C2PA assertion in which an independent verifier states, in a signed and revocable credential, that it checked the age and consent of the persons depicted in one asset, without identifying them and without making their assets linkable to each other. Version 0.9 is the first candidate. The release contains the specification with JSON Schema, CDDL, a JSON-LD context and examples, and a conformance set.</p>",
+  "creators": [
+    { "name": "The Wrenseal contributors" }
+  ],
+  "license": "cc-by-4.0",
+  "notes": "The text of the specification is licensed under CC BY 4.0. The schemas, JSON-LD context, examples and conformance set are licensed under the Apache License 2.0; see LICENSE and LICENSE-SPEC in the release.",
+  "keywords": ["C2PA", "CAWG", "consent", "verifiable credentials", "model release"],
+  "language": "eng",
+  "version": "0.9.2"
+}
